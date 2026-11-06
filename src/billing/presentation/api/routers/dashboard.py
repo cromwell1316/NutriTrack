@@ -213,10 +213,10 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= DYNAMIC MULTI-WINDOW WORKSPACE ================= -->
-    <main class="flex-1 overflow-y-auto custom-scrollbar p-5 md:p-7 bg-slate-950">
+    <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 bg-slate-950">
       
       <!-- SINGLE VIEW CONTAINER -->
-      <div id="single-window-viewport" class="max-w-7xl mx-auto space-y-6">
+      <div id="single-window-viewport" class="max-w-7xl mx-auto space-y-8">
         <!-- The active window template will be cloned/rendered here -->
         <div id="primary-window-slot"></div>
       </div>
@@ -262,71 +262,71 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
   <div id="window-templates" class="hidden">
 
     <!-- ================= 1. OVERVIEW WINDOW ================= -->
-    <div id="template-overview" class="space-y-6">
+    <div id="template-overview" class="space-y-8">
 
       <!-- KPI Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <!-- Revenue Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Выручка</span>
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-              <i data-lucide="wallet" class="w-4 h-4"></i>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="wallet" class="w-5 h-5"></i>
             </div>
           </div>
-          <p class="text-2xl font-extrabold text-white mt-3 mono-num" id="kpi-revenue">0.00 ₽</p>
-          <p class="text-xs text-slate-500 mt-2">Подтверждено банком</p>
+          <p class="text-3xl font-extrabold text-white mono-num" id="kpi-revenue">0.00 ₽</p>
+          <p class="text-xs text-slate-500 pt-1">Подтверждено банком</p>
         </div>
 
         <!-- Subscriptions Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Договоры</span>
-            <div class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
-              <i data-lucide="users" class="w-4 h-4"></i>
+            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
             </div>
           </div>
-          <p class="text-2xl font-extrabold text-white mt-3 mono-num" id="kpi-subscriptions">0</p>
-          <p class="text-xs text-slate-500 mt-2">Действующие подписки</p>
+          <p class="text-3xl font-extrabold text-white mono-num" id="kpi-subscriptions">0</p>
+          <p class="text-xs text-slate-500 pt-1">Действующие подписки</p>
         </div>
 
         <!-- Invoices Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Счета</span>
-            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
-              <i data-lucide="receipt" class="w-4 h-4"></i>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+              <i data-lucide="receipt" class="w-5 h-5"></i>
             </div>
           </div>
-          <p class="text-2xl font-extrabold text-white mt-3 mono-num" id="kpi-invoices">0</p>
-          <p class="text-xs text-slate-500 mt-2">Выставлено за период</p>
+          <p class="text-3xl font-extrabold text-white mono-num" id="kpi-invoices">0</p>
+          <p class="text-xs text-slate-500 pt-1">Выставлено за период</p>
         </div>
 
         <!-- Resilience Status Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Доступность</span>
-            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
-              <i data-lucide="activity" class="w-4 h-4"></i>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+              <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
           </div>
-          <p class="text-2xl font-extrabold text-white mt-3 mono-num">99.98%</p>
-          <p class="text-xs text-slate-500 mt-2">Шлюз активен (RPO=0)</p>
+          <p class="text-3xl font-extrabold text-white mono-num">99.98%</p>
+          <p class="text-xs text-slate-500 pt-1">Шлюз активен (RPO=0)</p>
         </div>
       </div>
 
       <!-- ================= TREMOR TRACKER: LIVE SYSTEM TELEMETRY TIMELINE ================= -->
-      <div class="bg-slate-900 border border-slate-800/90 rounded-2xl p-5 shadow-sm space-y-3">
+      <div class="bg-slate-900 border border-slate-800/90 rounded-2xl p-7 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
           <div>
             <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2 font-mono">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               Доступность платежного шлюза
             </h4>
-            <p class="text-[11px] text-slate-400 mt-0.5">Ответы банка и задержки за последние 40 минут</p>
+            <p class="text-xs text-slate-400 mt-1">Ответы банка и задержки за последние 40 минут</p>
           </div>
-          <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+          <div class="flex items-center gap-4 text-xs text-slate-400 font-mono">
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-emerald-500"></span> 200 OK</span>
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-amber-500"></span> Retry</span>
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-rose-500"></span> Outage</span>
@@ -334,54 +334,54 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         </div>
 
         <!-- 40 Segmented Blocks representing timeline -->
-        <div class="flex items-center gap-1 h-9 p-1 rounded-xl bg-slate-950 border border-slate-800/80 w-full overflow-hidden" id="tremor-tracker-bar">
+        <div class="flex items-center gap-1.5 h-10 p-1.5 rounded-xl bg-slate-950 border border-slate-800/80 w-full overflow-hidden" id="tremor-tracker-bar">
           <!-- Dynamically populated 40 blocks -->
         </div>
 
-        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-1 border-t border-slate-800/60">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-500 pt-3 border-t border-slate-800/60">
           <span>T - 40 минут назад</span>
-          <span>Среднее время ответа (p95): 42 мс</span>
+          <span>Среднее время ответа: 42 мс</span>
           <span>Текущий момент (Live)</span>
         </div>
       </div>
 
       <!-- Main Visual Analytics: Revenue Growth & Portfolio Doughnut -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         <!-- Left: Line Area Chart for Revenue Trend -->
-        <div class="lg:col-span-2 bg-slate-900 border border-slate-800/90 p-5 rounded-2xl shadow-sm space-y-4">
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800/90 p-7 rounded-2xl shadow-sm space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-white">Динамика подтвержденной выручки</h3>
-              <p class="text-xs text-slate-400">Списания за последние 6 расчетных периодов</p>
+              <h3 class="text-base font-bold text-white">Динамика подтвержденной выручки</h3>
+              <p class="text-xs text-slate-400 mt-1">Списания за последние 6 расчетных периодов</p>
             </div>
           </div>
-          <div class="h-64 relative">
+          <div class="h-72 relative pt-2">
             <canvas id="chart-revenue-mrr"></canvas>
           </div>
         </div>
 
         <!-- Right: Status Distribution Doughnut Chart -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl shadow-sm space-y-4">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl shadow-sm space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-white">Портфель подписок</h3>
-              <p class="text-xs text-slate-400">Распределение по статусам</p>
+              <h3 class="text-base font-bold text-white">Портфель подписок</h3>
+              <p class="text-xs text-slate-400 mt-1">Распределение по статусам</p>
             </div>
           </div>
-          <div class="h-52 relative flex items-center justify-center">
+          <div class="h-56 relative flex items-center justify-center">
             <canvas id="chart-status-donut"></canvas>
           </div>
-          <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between text-slate-300">
+          <div class="pt-4 border-t border-slate-800/80 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between text-slate-300 py-1">
               <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Активные (Active)</span>
               <span class="font-mono font-bold" id="donut-active-cnt">0</span>
             </div>
-            <div class="flex items-center justify-between text-slate-300">
+            <div class="flex items-center justify-between text-slate-300 py-1">
               <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> В очереди ретраев (Dunning)</span>
               <span class="font-mono font-bold" id="donut-pastdue-cnt">0</span>
             </div>
-            <div class="flex items-center justify-between text-slate-300">
+            <div class="flex items-center justify-between text-slate-300 py-1">
               <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> Отмененные (Canceled)</span>
               <span class="font-mono font-bold" id="donut-canceled-cnt">0</span>
             </div>
@@ -390,71 +390,70 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       </div>
 
       <!-- Tremor BarList: Top Clients & Quick Engineering Actions Bar -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         <!-- Tremor BarList: Ranking by Value -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl shadow-sm space-y-4">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl shadow-sm space-y-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2 font-mono">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
               <i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-400"></i>
-              Рейтинг клиентов по MRR и квотам (Tremor BarList)
+              Рейтинг клиентов по объему
             </h3>
-            <span class="text-[10px] font-mono text-slate-400">Топ-3</span>
+            <span class="text-xs font-mono text-slate-400">Топ-3</span>
           </div>
           
-          <div class="space-y-3 pt-2" id="tremor-barlist-container">
+          <div class="space-y-4 pt-2" id="tremor-barlist-container">
             <!-- Populated by JS -->
           </div>
         </div>
 
         <!-- Quick Interactive Simulator Action Deck -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl shadow-sm space-y-4">
+        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl shadow-sm space-y-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
               <i data-lucide="sliders" class="w-4 h-4 text-teal-400"></i>
               Быстрые действия биллинг-движка
             </h3>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Interactive</span>
           </div>
           
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button onclick="openModal('modal-subscribe')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
-              <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition">
-                <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <button onclick="openModal('modal-subscribe')" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-xs font-semibold text-white">Новая подписка</p>
-                <p class="text-[10px] text-slate-400">Оформить договор</p>
+                <p class="text-[11px] text-slate-400">Оформить договор</p>
               </div>
             </button>
 
-            <button onclick="openModal('modal-proration')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
-              <div class="w-8 h-8 rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center group-hover:scale-110 transition">
-                <i data-lucide="repeat" class="w-4 h-4"></i>
+            <button onclick="openModal('modal-proration')" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
+                <i data-lucide="repeat" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-xs font-semibold text-white">Смена тарифа</p>
-                <p class="text-[10px] text-slate-400">Прорация дней</p>
+                <p class="text-[11px] text-slate-400">Прорация дней</p>
               </div>
             </button>
 
-            <button onclick="quickRecordUsage()" class="flex items-center gap-3 p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
-              <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition">
-                <i data-lucide="zap" class="w-4 h-4"></i>
+            <button onclick="quickRecordUsage()" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
+                <i data-lucide="zap" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-xs font-semibold text-white">+150 вызовов API</p>
-                <p class="text-[10px] text-slate-400">Фиксация расхода</p>
+                <p class="text-[11px] text-slate-400">Фиксация расхода</p>
               </div>
             </button>
 
-            <button onclick="triggerBillingCycle()" class="flex items-center gap-3 p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
-              <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
-                <i data-lucide="play" class="w-4 h-4"></i>
+            <button onclick="triggerBillingCycle()" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
+                <i data-lucide="play" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-xs font-semibold text-white">Биллинг-цикл</p>
-                <p class="text-[10px] text-slate-400">Продление договоров</p>
+                <p class="text-[11px] text-slate-400">Продление договоров</p>
               </div>
             </button>
           </div>
@@ -1204,7 +1203,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 
       for (let i = 0; i < 40; i++) {{
         const block = document.createElement('div');
-        block.className = 'flex-1 h-5 rounded-sm tracker-block cursor-pointer min-w-0';
+        block.className = 'flex-1 h-7 rounded-sm tracker-block cursor-pointer min-w-0';
 
         if (isBreakerOpen && i >= 35) {{
           block.classList.add('bg-rose-500');
