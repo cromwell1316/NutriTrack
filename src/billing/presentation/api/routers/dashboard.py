@@ -1250,13 +1250,23 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           options: {{
             responsive: true,
             maintainAspectRatio: false,
+            layout: {{
+              padding: {{
+                left: 12,
+                right: 8,
+                top: 8,
+                bottom: 4
+              }}
+            }},
             plugins: {{ legend: {{ display: false }} }},
             scales: {{
               x: {{ grid: {{ color: '#1e293b' }}, ticks: {{ color: '#94a3b8', font: {{ family: 'JetBrains Mono', size: 10 }} }} }},
               y: {{
+                afterFit: function(axis) {{ axis.width = 60; }},
                 grid: {{ color: '#1e293b' }},
                 ticks: {{
                   color: '#94a3b8',
+                  padding: 8,
                   font: {{ family: 'JetBrains Mono', size: 10 }},
                   callback: function(val) {{
                     if (val >= 1000) return (val / 1000) + 'k ₽';
