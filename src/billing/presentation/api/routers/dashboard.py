@@ -146,7 +146,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
         <div class="flex items-center gap-2.5">
-          <span class="text-xs px-2 py-0.5 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 font-mono font-semibold">FinTech Engine</span>
           <h2 id="window-title" class="text-sm font-bold text-white tracking-tight">Сводный обзор системы</h2>
         </div>
       </div>
@@ -265,92 +264,55 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <!-- ================= 1. OVERVIEW WINDOW ================= -->
     <div id="template-overview" class="space-y-6">
 
-      <!-- Tremor Callout: Architectural Guarantee -->
-      <div class="bg-gradient-to-r from-emerald-950/60 via-slate-900 to-teal-950/40 border border-emerald-500/30 rounded-2xl p-4 flex items-center justify-between shadow-lg shadow-emerald-950/20">
-        <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h4 class="text-xs font-bold text-white tracking-wide">Доменное ядро активно: Идемпотентность и перерасчет защищены</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5">Все операции списаний и прорации математически изолированы в слое Domain и защищены от дубликатов по ключу идемпотентности.</p>
-          </div>
-        </div>
-        <div class="hidden sm:flex items-center gap-2">
-          <span class="text-[10px] font-mono px-2 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-800/80 font-bold">RPO=0 Active</span>
-        </div>
-      </div>
-
-      <!-- Tremor-Style KPI Cards Grid with Delta Badges -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
         <!-- Revenue Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Фактическая выручка</span>
-            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Выручка</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <i data-lucide="wallet" class="w-4 h-4"></i>
             </div>
           </div>
           <p class="text-2xl font-extrabold text-white mt-3 mono-num" id="kpi-revenue">0.00 ₽</p>
-          <div class="flex items-center gap-2 mt-2.5">
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-              <i data-lucide="trending-up" class="w-3 h-3"></i>
-              <span>+100% факт</span>
-            </span>
-            <span class="text-xs text-slate-500">Подтверждено банком</span>
-          </div>
+          <p class="text-xs text-slate-500 mt-2">Подтверждено банком</p>
         </div>
 
         <!-- Subscriptions Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Активные договоры</span>
-            <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Договоры</span>
+            <div class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
               <i data-lucide="users" class="w-4 h-4"></i>
             </div>
           </div>
           <p class="text-2xl font-extrabold text-white mt-3 mono-num" id="kpi-subscriptions">0</p>
-          <div class="flex items-center gap-2 mt-2.5">
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center gap-1">
-              <span>0.0% отток (Churn)</span>
-            </span>
-            <span class="text-xs text-slate-500">Действующие подписки</span>
-          </div>
+          <p class="text-xs text-slate-500 mt-2">Действующие подписки</p>
         </div>
 
         <!-- Invoices Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Сформировано счетов</span>
-            <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Счета</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
               <i data-lucide="receipt" class="w-4 h-4"></i>
             </div>
           </div>
           <p class="text-2xl font-extrabold text-white mt-3 mono-num" id="kpi-invoices">0</p>
-          <div class="flex items-center gap-2 mt-2.5">
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center gap-1">
-              <span>100% проводка</span>
-            </span>
-            <span class="text-xs text-slate-500">Включая прорацию</span>
-          </div>
+          <p class="text-xs text-slate-500 mt-2">Выставлено за период</p>
         </div>
 
         <!-- Resilience Status Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
+        <div class="bg-slate-900 border border-slate-800/90 p-6 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">SLA Доступности</span>
-            <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Доступность</span>
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
               <i data-lucide="activity" class="w-4 h-4"></i>
             </div>
           </div>
           <p class="text-2xl font-extrabold text-white mt-3 mono-num">99.98%</p>
-          <div class="flex items-center gap-2 mt-2.5">
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-              <span>RPO=0</span>
-            </span>
-            <span class="text-xs text-slate-500">Smart Dunning & CB</span>
-          </div>
+          <p class="text-xs text-slate-500 mt-2">Шлюз активен (RPO=0)</p>
         </div>
       </div>
 
@@ -360,9 +322,9 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <div>
             <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2 font-mono">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              Tremor Tracker: Монитор доступности платежного шлюза (SLA Uptime)
+              Доступность платежного шлюза
             </h4>
-            <p class="text-[11px] text-slate-400 mt-0.5">Непрерывная фиксация ответов внешнего банка, задержек и срабатываний Circuit Breaker</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Ответы банка и задержки за последние 40 минут</p>
           </div>
           <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-emerald-500"></span> 200 OK</span>
@@ -372,7 +334,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         </div>
 
         <!-- 40 Segmented Blocks representing timeline -->
-        <div class="grid grid-cols-40 gap-1 h-9 p-1 rounded-xl bg-slate-950 border border-slate-800/80 items-center" id="tremor-tracker-bar">
+        <div class="flex items-center gap-1 h-9 p-1 rounded-xl bg-slate-950 border border-slate-800/80 w-full overflow-hidden" id="tremor-tracker-bar">
           <!-- Dynamically populated 40 blocks -->
         </div>
 
@@ -390,10 +352,9 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         <div class="lg:col-span-2 bg-slate-900 border border-slate-800/90 p-5 rounded-2xl shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-white">Динамика подтвержденной выручки (MRR Trend)</h3>
-              <p class="text-xs text-slate-400">Фактические списания с банковских карт за последние 6 расчетных периодов</p>
+              <h3 class="text-sm font-bold text-white">Динамика подтвержденной выручки</h3>
+              <p class="text-xs text-slate-400">Списания за последние 6 расчетных периодов</p>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">FinTech Analytics</span>
           </div>
           <div class="h-64 relative">
             <canvas id="chart-revenue-mrr"></canvas>
@@ -507,8 +468,8 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-subscriptions" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 class="text-base font-bold text-white">Реестр договоров подписок (Subscription Matrix)</h3>
-          <p class="text-xs text-slate-400">Управление жизненным циклом, тарифами и очередью списаний</p>
+          <h3 class="text-base font-bold text-white">Реестр подписок</h3>
+          <p class="text-xs text-slate-400">Действующие договоры и тарифные планы</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="openModal('modal-subscribe')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-600/20 transition">
@@ -522,21 +483,21 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         </div>
       </div>
 
-      <!-- Subscriptions Data Table (Shadcn style) -->
+      <!-- Subscriptions Data Table -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
+        <div class="overflow-x-auto p-3">
+          <table class="w-full text-left text-xs text-slate-300 border-separate border-spacing-y-2">
+            <thead class="text-slate-400 uppercase text-[10px] tracking-wider font-mono">
               <tr>
-                <th class="px-5 py-3.5 whitespace-nowrap">Клиент</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Тарифный план</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Статус договора</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Окончание периода</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden xl:table-cell">Ретраи банка</th>
-                <th class="px-5 py-3.5 text-right whitespace-nowrap">Действие</th>
+                <th class="px-5 py-3 whitespace-nowrap">Клиент</th>
+                <th class="px-5 py-3 whitespace-nowrap">Тарифный план</th>
+                <th class="px-5 py-3 whitespace-nowrap">Статус договора</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden lg:table-cell">Окончание периода</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden xl:table-cell">Ретраи банка</th>
+                <th class="px-5 py-3 text-right whitespace-nowrap">Действие</th>
               </tr>
             </thead>
-            <tbody id="subs-table-body" class="divide-y divide-slate-800/70">
+            <tbody id="subs-table-body">
               <tr><td colspan="6" class="px-5 py-8 text-center text-slate-500">Загрузка договоров...</td></tr>
             </tbody>
           </table>
@@ -548,8 +509,8 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-invoices" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 class="text-base font-bold text-white">Финансовые счета и проводки (Invoices Ledger)</h3>
-          <p class="text-xs text-slate-400">Бухгалтерский журнал начислений, прорации и идемпотентных платежей</p>
+          <h3 class="text-base font-bold text-white">Счета и проводки</h3>
+          <p class="text-xs text-slate-400">Журнал начислений и выставленных счетов</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="triggerBillingCycle()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-800 text-xs font-medium transition">
@@ -561,20 +522,20 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 
       <!-- Invoices Data Table -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
+        <div class="overflow-x-auto p-3">
+          <table class="w-full text-left text-xs text-slate-300 border-separate border-spacing-y-2">
+            <thead class="text-slate-400 uppercase text-[10px] tracking-wider font-mono">
               <tr>
-                <th class="px-5 py-3.5 whitespace-nowrap">ID Счета</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Клиент</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Статус</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Сумма требования</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Статьи начислений</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden xl:table-cell">Дата создания</th>
-                <th class="px-5 py-3.5 text-right whitespace-nowrap">Действие</th>
+                <th class="px-5 py-3 whitespace-nowrap">ID Счета</th>
+                <th class="px-5 py-3 whitespace-nowrap">Клиент</th>
+                <th class="px-5 py-3 whitespace-nowrap">Статус</th>
+                <th class="px-5 py-3 whitespace-nowrap">Сумма требования</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden lg:table-cell">Статьи начислений</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden xl:table-cell">Дата создания</th>
+                <th class="px-5 py-3 text-right whitespace-nowrap">Действие</th>
               </tr>
             </thead>
-            <tbody id="invoices-table-body" class="divide-y divide-slate-800/70 font-mono">
+            <tbody id="invoices-table-body" class="font-mono">
               <tr><td colspan="7" class="px-5 py-8 text-center text-slate-500 font-sans">Загрузка реестра счетов...</td></tr>
             </tbody>
           </table>
@@ -754,20 +715,20 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div class="p-4 border-b border-slate-800 flex items-center justify-between">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Журнал фиксации потребления API</h4>
-          <span class="text-[10px] font-mono text-slate-400">Stream Live</span>
+          <span class="text-[10px] font-mono text-slate-400">Потоковый учет</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
+        <div class="overflow-x-auto p-3">
+          <table class="w-full text-left text-xs text-slate-300 border-separate border-spacing-y-2">
+            <thead class="text-slate-400 uppercase text-[10px] tracking-wider font-mono">
               <tr>
-                <th class="px-5 py-3.5 whitespace-nowrap">ID записи</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Клиент</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Подписка</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Объем</th>
-                <th class="px-5 py-3.5 text-right whitespace-nowrap hidden sm:table-cell">Время фиксации</th>
+                <th class="px-5 py-3 whitespace-nowrap">ID записи</th>
+                <th class="px-5 py-3 whitespace-nowrap">Клиент</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden lg:table-cell">Подписка</th>
+                <th class="px-5 py-3 whitespace-nowrap">Объем</th>
+                <th class="px-5 py-3 text-right whitespace-nowrap hidden sm:table-cell">Время фиксации</th>
               </tr>
             </thead>
-            <tbody id="usage-table-body" class="divide-y divide-slate-800/70 font-mono">
+            <tbody id="usage-table-body" class="font-mono">
               <tr><td colspan="5" class="px-5 py-8 text-center text-slate-500 font-sans">Загрузка журнала потребления...</td></tr>
             </tbody>
           </table>
@@ -779,25 +740,24 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-outbox" class="space-y-5">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold text-white">Transactional Outbox Stream (RPO = 0)</h3>
-          <p class="text-xs text-slate-400">Гарантия целостности данных: доменные события сохраняются в единой транзакции с изменениями</p>
+          <h3 class="text-base font-bold text-white">Transactional Outbox</h3>
+          <p class="text-xs text-slate-400">Гарантия целостности данных: события сохраняются в единой транзакции</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-xl bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">At-Least-Once Delivery</span>
       </div>
 
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
+        <div class="overflow-x-auto p-3">
+          <table class="w-full text-left text-xs text-slate-300 border-separate border-spacing-y-2">
+            <thead class="text-slate-400 uppercase text-[10px] tracking-wider font-mono">
               <tr>
-                <th class="px-5 py-3.5 whitespace-nowrap">ID События</th>
-                <th class="px-5 py-3.5 whitespace-nowrap">Тип события</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Арендатор</th>
-                <th class="px-5 py-3.5 whitespace-nowrap hidden sm:table-cell">Время фиксации</th>
-                <th class="px-5 py-3.5 text-right whitespace-nowrap">Статус</th>
+                <th class="px-5 py-3 whitespace-nowrap">ID События</th>
+                <th class="px-5 py-3 whitespace-nowrap">Тип события</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden lg:table-cell">Арендатор</th>
+                <th class="px-5 py-3 whitespace-nowrap hidden sm:table-cell">Время фиксации</th>
+                <th class="px-5 py-3 text-right whitespace-nowrap">Статус</th>
               </tr>
             </thead>
-            <tbody id="outbox-table-body" class="divide-y divide-slate-800/70 font-mono">
+            <tbody id="outbox-table-body" class="font-mono">
               <tr><td colspan="5" class="px-5 py-8 text-center text-slate-500 font-sans">Загрузка событий outbox...</td></tr>
             </tbody>
           </table>
@@ -1244,7 +1204,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 
       for (let i = 0; i < 40; i++) {{
         const block = document.createElement('div');
-        block.className = 'h-5 rounded-sm tracker-block cursor-pointer';
+        block.className = 'flex-1 h-5 rounded-sm tracker-block cursor-pointer min-w-0';
 
         if (isBreakerOpen && i >= 35) {{
           block.classList.add('bg-rose-500');
@@ -1439,24 +1399,24 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           subsBody.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500">Договоров подписок не найдено. Нажмите "Оформить договор"</td></tr>';
         }} else {{
           subsBody.innerHTML = subs.map(s => `
-            <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 font-mono font-medium text-white flex items-center gap-2 whitespace-nowrap">
+            <tr class="bg-slate-950/70 hover:bg-slate-850/80 transition group shadow-sm">
+              <td class="px-5 py-4 font-mono font-medium text-white flex items-center gap-2 whitespace-nowrap first:rounded-l-xl border-y border-l border-slate-800/80">
                 <div class="w-6 h-6 rounded-md bg-teal-500/10 text-teal-400 flex items-center justify-center text-[10px]">#</div>
                 <span class="cursor-pointer hover:underline text-white" onclick="copyToClipboard('${{s.customer_id}}')" title="Кликните, чтобы скопировать">${{s.customer_id}}</span>
               </td>
-              <td class="px-5 py-3 whitespace-nowrap">${{s.plan_name}}</td>
-              <td class="px-5 py-3 whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${{
+              <td class="px-5 py-4 whitespace-nowrap border-y border-slate-800/80">${{s.plan_name}}</td>
+              <td class="px-5 py-4 whitespace-nowrap border-y border-slate-800/80">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${{
                   s.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' :
                   s.status === 'PAST_DUE' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30' :
                   s.status === 'TRIALING' ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30' :
                   'bg-slate-800 text-slate-400'
                 }}">${{s.status}}</span>
               </td>
-              <td class="px-5 py-3 font-mono text-slate-400 whitespace-nowrap hidden lg:table-cell">${{s.current_period_end.substring(0, 10)}}</td>
-              <td class="px-5 py-3 font-mono whitespace-nowrap hidden xl:table-cell ${{s.retry_count > 0 ? 'text-amber-400 font-bold' : 'text-slate-500'}}">${{s.retry_count}}</td>
-              <td class="px-5 py-3 text-right whitespace-nowrap">
-                <button onclick="inspectEntity('subscription', '${{s.id}}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium transition border border-slate-700">
+              <td class="px-5 py-4 font-mono text-slate-400 whitespace-nowrap hidden lg:table-cell border-y border-slate-800/80">${{s.current_period_end.substring(0, 10)}}</td>
+              <td class="px-5 py-4 font-mono whitespace-nowrap hidden xl:table-cell border-y border-slate-800/80 ${{s.retry_count > 0 ? 'text-amber-400 font-bold' : 'text-slate-500'}}">${{s.retry_count}}</td>
+              <td class="px-5 py-4 text-right whitespace-nowrap last:rounded-r-xl border-y border-r border-slate-800/80">
+                <button onclick="inspectEntity('subscription', '${{s.id}}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition border border-slate-700">
                   Инспектор
                 </button>
               </td>
@@ -1472,23 +1432,23 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           invBody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-500 font-sans">Счета отсутствуют</td></tr>';
         }} else {{
           invBody.innerHTML = invoices.map(inv => `
-            <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 font-mono text-slate-400 whitespace-nowrap">
+            <tr class="bg-slate-950/70 hover:bg-slate-850/80 transition group shadow-sm">
+              <td class="px-5 py-4 font-mono text-slate-400 whitespace-nowrap first:rounded-l-xl border-y border-l border-slate-800/80">
                 <span class="cursor-pointer hover:underline text-emerald-400" onclick="copyToClipboard('${{inv.id}}')" title="Скопировать полный ID">${{inv.id.substring(0, 10)}}...</span>
               </td>
-              <td class="px-5 py-3 font-medium text-white whitespace-nowrap">${{inv.customer_id}}</td>
-              <td class="px-5 py-3 whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${{
+              <td class="px-5 py-4 font-medium text-white whitespace-nowrap border-y border-slate-800/80">${{inv.customer_id}}</td>
+              <td class="px-5 py-4 whitespace-nowrap border-y border-slate-800/80">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${{
                   inv.status === 'PAID' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' :
                   inv.status === 'FAILED' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30' :
                   'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                 }}">${{inv.status}}</span>
               </td>
-              <td class="px-5 py-3 font-bold text-white font-mono whitespace-nowrap">${{Number(inv.total_amount).toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ${{inv.currency}}</td>
-              <td class="px-5 py-3 text-slate-400 font-sans truncate max-w-xs hidden lg:table-cell">${{inv.items_summary}}</td>
-              <td class="px-5 py-3 text-slate-500 font-mono whitespace-nowrap hidden xl:table-cell">${{inv.created_at.substring(0, 10)}}</td>
-              <td class="px-5 py-3 text-right whitespace-nowrap">
-                <button onclick="inspectEntity('invoice', '${{inv.id}}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium transition border border-slate-700">
+              <td class="px-5 py-4 font-bold text-white font-mono whitespace-nowrap border-y border-slate-800/80">${{Number(inv.total_amount).toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ${{inv.currency}}</td>
+              <td class="px-5 py-4 text-slate-400 font-sans truncate max-w-xs hidden lg:table-cell border-y border-slate-800/80">${{inv.items_summary}}</td>
+              <td class="px-5 py-4 text-slate-500 font-mono whitespace-nowrap hidden xl:table-cell border-y border-slate-800/80">${{inv.created_at.substring(0, 10)}}</td>
+              <td class="px-5 py-4 text-right whitespace-nowrap last:rounded-r-xl border-y border-r border-slate-800/80">
+                <button onclick="inspectEntity('invoice', '${{inv.id}}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition border border-slate-700">
                   Чек
                 </button>
               </td>
@@ -1516,15 +1476,15 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           outboxBody.innerHTML = '<tr><td colspan="5" class="px-5 py-8 text-center text-slate-500 font-sans">Журнал Transactional Outbox пуст</td></tr>';
         }} else {{
           outboxBody.innerHTML = outbox.map(e => `
-            <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 font-mono text-slate-400 whitespace-nowrap">
+            <tr class="bg-slate-950/70 hover:bg-slate-850/80 transition group shadow-sm">
+              <td class="px-5 py-4 font-mono text-slate-400 whitespace-nowrap first:rounded-l-xl border-y border-l border-slate-800/80">
                 <span class="cursor-pointer hover:underline text-emerald-400" onclick="copyToClipboard('${{e.event_id}}')" title="Скопировать ID">${{e.event_id.substring(0, 12)}}...</span>
               </td>
-              <td class="px-5 py-3 font-semibold text-emerald-300 font-mono whitespace-nowrap">${{e.event_type}}</td>
-              <td class="px-5 py-3 text-slate-300 whitespace-nowrap hidden lg:table-cell">${{e.tenant_id}}</td>
-              <td class="px-5 py-3 text-slate-400 font-mono whitespace-nowrap hidden sm:table-cell">${{e.occurred_at.substring(0, 19).replace('T', ' ')}}</td>
-              <td class="px-5 py-3 text-right whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-mono">COMMITTED</span>
+              <td class="px-5 py-4 font-semibold text-emerald-300 font-mono whitespace-nowrap border-y border-slate-800/80">${{e.event_type}}</td>
+              <td class="px-5 py-4 text-slate-300 whitespace-nowrap hidden lg:table-cell border-y border-slate-800/80">${{e.tenant_id}}</td>
+              <td class="px-5 py-4 text-slate-400 font-mono whitespace-nowrap hidden sm:table-cell border-y border-slate-800/80">${{e.occurred_at.substring(0, 19).replace('T', ' ')}}</td>
+              <td class="px-5 py-4 text-right whitespace-nowrap last:rounded-r-xl border-y border-r border-slate-800/80">
+                <span class="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-mono">COMMITTED</span>
               </td>
             </tr>
           `).join('');
@@ -1554,7 +1514,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               </div>
               <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
                 <span>Использование квоты: ${{pct}}%</span>
-                <span>Статус: ${{pct >= 100 ? 'Перерасход (Overage)' : 'В пределах тарифа'}}</span>
+                <span>Статус: ${{pct >= 100 ? 'Перерасход' : 'В пределах тарифа'}}</span>
               </div>
             </div>
           `;
@@ -1567,14 +1527,14 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           usageTableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-8 text-center text-slate-500 font-sans">Нет записей потребления API</td></tr>';
         }} else {{
           usageTableBody.innerHTML = usage.map(u => `
-            <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 text-slate-400 font-mono whitespace-nowrap">
+            <tr class="bg-slate-950/70 hover:bg-slate-850/80 transition group shadow-sm">
+              <td class="px-5 py-4 text-slate-400 font-mono whitespace-nowrap first:rounded-l-xl border-y border-l border-slate-800/80">
                 <span class="cursor-pointer hover:underline text-cyan-400" onclick="copyToClipboard('${{u.id}}')" title="Скопировать ID">${{u.id.substring(0, 10)}}...</span>
               </td>
-              <td class="px-5 py-3 text-white font-medium whitespace-nowrap">${{u.customer_id}}</td>
-              <td class="px-5 py-3 text-slate-400 font-mono whitespace-nowrap hidden lg:table-cell">${{u.subscription_id.substring(0, 12)}}...</td>
-              <td class="px-5 py-3 font-bold text-cyan-400 font-mono whitespace-nowrap">+${{u.units}} API units</td>
-              <td class="px-5 py-3 text-right text-slate-500 font-mono whitespace-nowrap hidden sm:table-cell">${{u.recorded_at.substring(0, 19).replace('T', ' ')}}</td>
+              <td class="px-5 py-4 text-white font-medium whitespace-nowrap border-y border-slate-800/80">${{u.customer_id}}</td>
+              <td class="px-5 py-4 text-slate-400 font-mono whitespace-nowrap hidden lg:table-cell border-y border-slate-800/80">${{u.subscription_id.substring(0, 12)}}...</td>
+              <td class="px-5 py-4 font-bold text-cyan-400 font-mono whitespace-nowrap border-y border-slate-800/80">+${{u.units}} API units</td>
+              <td class="px-5 py-4 text-right text-slate-500 font-mono whitespace-nowrap hidden sm:table-cell last:rounded-r-xl border-y border-r border-slate-800/80">${{u.recorded_at.substring(0, 19).replace('T', ' ')}}</td>
             </tr>
           `).join('');
         }}
