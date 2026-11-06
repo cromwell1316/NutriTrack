@@ -598,12 +598,12 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <table class="w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
               <tr>
-                <th class="px-5 py-3.5">Клиент</th>
-                <th class="px-5 py-3.5">Тарифный план</th>
-                <th class="px-5 py-3.5">Статус договора</th>
-                <th class="px-5 py-3.5">Окончание периода</th>
-                <th class="px-5 py-3.5">Ретраи банка</th>
-                <th class="px-5 py-3.5 text-right">Действие</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Клиент</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Тарифный план</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Статус договора</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Окончание периода</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden xl:table-cell">Ретраи банка</th>
+                <th class="px-5 py-3.5 text-right whitespace-nowrap">Действие</th>
               </tr>
             </thead>
             <tbody id="subs-table-body" class="divide-y divide-slate-800/70">
@@ -635,18 +635,41 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <table class="w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
               <tr>
-                <th class="px-5 py-3.5">ID Счета</th>
-                <th class="px-5 py-3.5">Клиент</th>
-                <th class="px-5 py-3.5">Статус</th>
-                <th class="px-5 py-3.5">Сумма требования</th>
-                <th class="px-5 py-3.5">Статьи начислений</th>
-                <th class="px-5 py-3.5 text-right">Дата создания</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">ID Счета</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Клиент</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Статус</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Сумма требования</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Статьи начислений</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden xl:table-cell">Дата создания</th>
+                <th class="px-5 py-3.5 text-right whitespace-nowrap">Действие</th>
               </tr>
             </thead>
             <tbody id="invoices-table-body" class="divide-y divide-slate-800/70 font-mono">
-              <tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 font-sans">Загрузка реестра счетов...</td></tr>
+              <tr><td colspan="7" class="px-5 py-8 text-center text-slate-500 font-sans">Загрузка реестра счетов...</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Financial Aggregation Footer Card (Stripe Ledger Style) -->
+        <div class="p-4 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+          <div class="flex items-center gap-6">
+            <div>
+              <span class="text-slate-500 uppercase text-[10px] block">Всего начислено:</span>
+              <span class="font-bold text-white text-sm" id="ledger-total-billed">0.00 ₽</span>
+            </div>
+            <div>
+              <span class="text-slate-500 uppercase text-[10px] block">Подтверждено банком:</span>
+              <span class="font-bold text-emerald-400 text-sm" id="ledger-total-paid">0.00 ₽</span>
+            </div>
+            <div>
+              <span class="text-slate-500 uppercase text-[10px] block">Задолженность / Dunning:</span>
+              <span class="font-bold text-amber-400 text-sm" id="ledger-total-pending">0.00 ₽</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-[11px] font-sans">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            <span>Бухгалтерский баланс сверен • Защита от дублей активна</span>
+          </div>
         </div>
       </div>
     </div>
@@ -730,32 +753,47 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 
       </div>
 
-      <!-- Smart Dunning Policy Timeline -->
+      <!-- Smart Dunning Policy Connected Stepper -->
       <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
-        <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-          <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
-          Политика умных повторов (Smart Dunning Retry Strategy)
-        </h4>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-            <span class="font-mono text-[10px] text-emerald-400 font-bold">1-я попытка</span>
-            <p class="font-semibold text-white">Мгновенно (Live)</p>
-            <p class="text-[10px] text-slate-500">При штатном биллинге</p>
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
+            <i data-lucide="git-commit" class="w-4 h-4 text-amber-400"></i>
+            Интерактивный конвейер повторных попыток (Smart Dunning Pipeline)
+          </h4>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">4 этапа защиты</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 relative text-xs">
+          <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1 relative shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-emerald-400 font-bold uppercase">Шаг 1 • Мгновенно</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <p class="font-bold text-white">Основное списание</p>
+            <p class="text-[10px] text-slate-400">Штатный расчетный цикл в режиме 200 OK</p>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-            <span class="font-mono text-[10px] text-amber-400 font-bold">2-я попытка</span>
-            <p class="font-semibold text-white">+4 часа задержка</p>
-            <p class="text-[10px] text-slate-500">Экспоненциальный откат</p>
+          <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1 relative shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-amber-400 font-bold uppercase">Шаг 2 • +4 часа</span>
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            </div>
+            <p class="font-bold text-white">1-й откат (Backoff)</p>
+            <p class="text-[10px] text-slate-400">Повтор при кратковременном сбое шлюза</p>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-            <span class="font-mono text-[10px] text-amber-400 font-bold">3-я попытка</span>
-            <p class="font-semibold text-white">+12 часов задержка</p>
-            <p class="text-[10px] text-slate-500">Проверка счета клиента</p>
+          <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1 relative shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-amber-400 font-bold uppercase">Шаг 3 • +12 часов</span>
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            </div>
+            <p class="font-bold text-white">2-й повторный запрос</p>
+            <p class="text-[10px] text-slate-400">Резервная попытка списания средств</p>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-            <span class="font-mono text-[10px] text-rose-400 font-bold">Финал</span>
-            <p class="font-semibold text-white">Приостановка (PAST_DUE)</p>
-            <p class="text-[10px] text-slate-500">Отключение сервиса</p>
+          <div class="p-4 rounded-xl bg-slate-950 border border-rose-500/30 space-y-1 relative shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-rose-400 font-bold uppercase">Финал • Эскалация</span>
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            </div>
+            <p class="font-bold text-white">Статус PAST_DUE</p>
+            <p class="text-[10px] text-slate-400">Заморозка сервиса до погашения долга</p>
           </div>
         </div>
       </div>
@@ -772,7 +810,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         <div class="flex items-center gap-2">
           <button onclick="quickRecordUsage()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-600/20 transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Зафиксировать +150 вызовов</span>
+            <span>Зафиксировать 150 вызовов</span>
           </button>
         </div>
       </div>
@@ -792,11 +830,11 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <table class="w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
               <tr>
-                <th class="px-5 py-3.5">ID записи</th>
-                <th class="px-5 py-3.5">Клиент</th>
-                <th class="px-5 py-3.5">Подписка</th>
-                <th class="px-5 py-3.5">Объем (Единицы)</th>
-                <th class="px-5 py-3.5 text-right">Время фиксации</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">ID записи</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Клиент</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Подписка</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Объем</th>
+                <th class="px-5 py-3.5 text-right whitespace-nowrap hidden sm:table-cell">Время фиксации</th>
               </tr>
             </thead>
             <tbody id="usage-table-body" class="divide-y divide-slate-800/70 font-mono">
@@ -822,11 +860,11 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <table class="w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 font-mono">
               <tr>
-                <th class="px-5 py-3.5">ID События</th>
-                <th class="px-5 py-3.5">Тип доменного события</th>
-                <th class="px-5 py-3.5">Арендатор</th>
-                <th class="px-5 py-3.5">Время фиксации</th>
-                <th class="px-5 py-3.5 text-right">Транзакционный статус</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">ID События</th>
+                <th class="px-5 py-3.5 whitespace-nowrap">Тип события</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden lg:table-cell">Арендатор</th>
+                <th class="px-5 py-3.5 whitespace-nowrap hidden sm:table-cell">Время фиксации</th>
+                <th class="px-5 py-3.5 text-right whitespace-nowrap">Статус</th>
               </tr>
             </thead>
             <tbody id="outbox-table-body" class="divide-y divide-slate-800/70 font-mono">
@@ -1208,6 +1246,36 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       const splitLeftSlot = document.getElementById('split-left-slot');
       const splitRightSlot = document.getElementById('split-right-slot');
 
+      // Sync header title and sidebar active state
+      const titleEl = document.getElementById('window-title');
+      if (titleEl) {{
+        titleEl.innerText = WINDOW_CONFIG[state.activeTab]?.title || state.activeTab;
+      }}
+      document.querySelectorAll('[id^="sidebar-nav-"]').forEach(btn => {{
+        btn.classList.remove('bg-slate-850', 'text-white', 'border-emerald-500/30');
+        btn.classList.add('text-slate-400');
+      }});
+      const activeNav = document.getElementById(`sidebar-nav-${{state.activeTab}}`);
+      if (activeNav) {{
+        activeNav.classList.add('bg-slate-850', 'text-white', 'border-emerald-500/30');
+        activeNav.classList.remove('text-slate-400');
+      }}
+
+      // Sync split view button and badge
+      const statusBadge = document.getElementById('badge-split-status');
+      const toggleBtn = document.getElementById('btn-split-toggle');
+      if (statusBadge && toggleBtn) {{
+        if (state.splitView) {{
+          statusBadge.innerText = 'Вкл';
+          statusBadge.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold';
+          toggleBtn.classList.add('border-emerald-500/40', 'bg-slate-850');
+        }} else {{
+          statusBadge.innerText = 'Выкл';
+          statusBadge.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700';
+          toggleBtn.classList.remove('border-emerald-500/40', 'bg-slate-850');
+        }}
+      }}
+
       const leftTpl = document.getElementById(`template-${{state.activeTab}}`);
       const rightTpl = document.getElementById(`template-${{state.secondaryTab}}`);
 
@@ -1296,7 +1364,17 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             plugins: {{ legend: {{ display: false }} }},
             scales: {{
               x: {{ grid: {{ color: '#1e293b' }}, ticks: {{ color: '#94a3b8', font: {{ family: 'JetBrains Mono', size: 10 }} }} }},
-              y: {{ grid: {{ color: '#1e293b' }}, ticks: {{ color: '#94a3b8', font: {{ family: 'JetBrains Mono', size: 10 }} }} }}
+              y: {{
+                grid: {{ color: '#1e293b' }},
+                ticks: {{
+                  color: '#94a3b8',
+                  font: {{ family: 'JetBrains Mono', size: 10 }},
+                  callback: function(val) {{
+                    if (val >= 1000) return (val / 1000) + 'k ₽';
+                    return val + ' ₽';
+                  }}
+                }}
+              }}
             }}
           }}
         }});
@@ -1432,12 +1510,12 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         }} else {{
           subsBody.innerHTML = subs.map(s => `
             <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 font-mono font-medium text-white flex items-center gap-2">
+              <td class="px-5 py-3 font-mono font-medium text-white flex items-center gap-2 whitespace-nowrap">
                 <div class="w-6 h-6 rounded-md bg-teal-500/10 text-teal-400 flex items-center justify-center text-[10px]">#</div>
-                <span>${{s.customer_id}}</span>
+                <span class="cursor-pointer hover:underline text-white" onclick="copyToClipboard('${{s.customer_id}}')" title="Кликните, чтобы скопировать">${{s.customer_id}}</span>
               </td>
-              <td class="px-5 py-3">${{s.plan_name}}</td>
-              <td class="px-5 py-3">
+              <td class="px-5 py-3 whitespace-nowrap">${{s.plan_name}}</td>
+              <td class="px-5 py-3 whitespace-nowrap">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${{
                   s.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' :
                   s.status === 'PAST_DUE' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30' :
@@ -1445,10 +1523,10 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
                   'bg-slate-800 text-slate-400'
                 }}">${{s.status}}</span>
               </td>
-              <td class="px-5 py-3 font-mono text-slate-400">${{s.current_period_end.substring(0, 10)}}</td>
-              <td class="px-5 py-3 font-mono ${{s.retry_count > 0 ? 'text-amber-400 font-bold' : 'text-slate-500'}}">${{s.retry_count}}</td>
-              <td class="px-5 py-3 text-right">
-                <button onclick="inspectEntity('subscription', '${{s.id}}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium transition">
+              <td class="px-5 py-3 font-mono text-slate-400 whitespace-nowrap hidden lg:table-cell">${{s.current_period_end.substring(0, 10)}}</td>
+              <td class="px-5 py-3 font-mono whitespace-nowrap hidden xl:table-cell ${{s.retry_count > 0 ? 'text-amber-400 font-bold' : 'text-slate-500'}}">${{s.retry_count}}</td>
+              <td class="px-5 py-3 text-right whitespace-nowrap">
+                <button onclick="inspectEntity('subscription', '${{s.id}}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium transition border border-slate-700">
                   Инспектор
                 </button>
               </td>
@@ -1457,29 +1535,48 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         }}
       }}
 
-      // Repopulate Invoices Table
+      // Repopulate Invoices Table & Summary Footer
       const invBody = document.getElementById('invoices-table-body');
       if (invBody) {{
         if (invoices.length === 0) {{
-          invBody.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 font-sans">Счета отсутствуют</td></tr>';
+          invBody.innerHTML = '<tr><td colspan="7" class="px-5 py-8 text-center text-slate-500 font-sans">Счета отсутствуют</td></tr>';
         }} else {{
           invBody.innerHTML = invoices.map(inv => `
             <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 font-mono text-slate-400">${{inv.id.substring(0, 13)}}...</td>
-              <td class="px-5 py-3 font-medium text-white">${{inv.customer_id}}</td>
-              <td class="px-5 py-3">
+              <td class="px-5 py-3 font-mono text-slate-400 whitespace-nowrap">
+                <span class="cursor-pointer hover:underline text-emerald-400" onclick="copyToClipboard('${{inv.id}}')" title="Скопировать полный ID">${{inv.id.substring(0, 10)}}...</span>
+              </td>
+              <td class="px-5 py-3 font-medium text-white whitespace-nowrap">${{inv.customer_id}}</td>
+              <td class="px-5 py-3 whitespace-nowrap">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${{
                   inv.status === 'PAID' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' :
                   inv.status === 'FAILED' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30' :
                   'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                 }}">${{inv.status}}</span>
               </td>
-              <td class="px-5 py-3 font-bold text-white font-mono">${{inv.total_amount}} ${{inv.currency}}</td>
-              <td class="px-5 py-3 text-slate-400 font-sans truncate max-w-xs">${{inv.items_summary}}</td>
-              <td class="px-5 py-3 text-right text-slate-500">${{inv.created_at.substring(0, 10)}}</td>
+              <td class="px-5 py-3 font-bold text-white font-mono whitespace-nowrap">${{Number(inv.total_amount).toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ${{inv.currency}}</td>
+              <td class="px-5 py-3 text-slate-400 font-sans truncate max-w-xs hidden lg:table-cell">${{inv.items_summary}}</td>
+              <td class="px-5 py-3 text-slate-500 font-mono whitespace-nowrap hidden xl:table-cell">${{inv.created_at.substring(0, 10)}}</td>
+              <td class="px-5 py-3 text-right whitespace-nowrap">
+                <button onclick="inspectEntity('invoice', '${{inv.id}}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium transition border border-slate-700">
+                  Чек
+                </button>
+              </td>
             </tr>
           `).join('');
         }}
+
+        // Calculate and update ledger summary
+        const totalBilled = invoices.reduce((acc, inv) => acc + parseFloat(inv.total_amount || 0), 0);
+        const totalPaid = invoices.filter(i => i.status === 'PAID').reduce((acc, inv) => acc + parseFloat(inv.total_amount || 0), 0);
+        const totalPending = invoices.filter(i => i.status !== 'PAID').reduce((acc, inv) => acc + parseFloat(inv.total_amount || 0), 0);
+
+        const elBilled = document.getElementById('ledger-total-billed');
+        const elPaid = document.getElementById('ledger-total-paid');
+        const elPending = document.getElementById('ledger-total-pending');
+        if (elBilled) elBilled.innerText = `${{totalBilled.toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ₽`;
+        if (elPaid) elPaid.innerText = `${{totalPaid.toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ₽`;
+        if (elPending) elPending.innerText = `${{totalPending.toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ₽`;
       }}
 
       // Repopulate Outbox Table
@@ -1490,12 +1587,14 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         }} else {{
           outboxBody.innerHTML = outbox.map(e => `
             <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 text-slate-400">${{e.event_id.substring(0, 12)}}...</td>
-              <td class="px-5 py-3 font-semibold text-emerald-300 font-mono">${{e.event_type}}</td>
-              <td class="px-5 py-3 text-slate-300">${{e.tenant_id}}</td>
-              <td class="px-5 py-3 text-slate-400">${{e.occurred_at.substring(0, 19).replace('T', ' ')}}</td>
-              <td class="px-5 py-3 text-right">
-                <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px]">COMMITTED</span>
+              <td class="px-5 py-3 font-mono text-slate-400 whitespace-nowrap">
+                <span class="cursor-pointer hover:underline text-emerald-400" onclick="copyToClipboard('${{e.event_id}}')" title="Скопировать ID">${{e.event_id.substring(0, 12)}}...</span>
+              </td>
+              <td class="px-5 py-3 font-semibold text-emerald-300 font-mono whitespace-nowrap">${{e.event_type}}</td>
+              <td class="px-5 py-3 text-slate-300 whitespace-nowrap hidden lg:table-cell">${{e.tenant_id}}</td>
+              <td class="px-5 py-3 text-slate-400 font-mono whitespace-nowrap hidden sm:table-cell">${{e.occurred_at.substring(0, 19).replace('T', ' ')}}</td>
+              <td class="px-5 py-3 text-right whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-mono">COMMITTED</span>
               </td>
             </tr>
           `).join('');
@@ -1539,11 +1638,13 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         }} else {{
           usageTableBody.innerHTML = usage.map(u => `
             <tr class="hover:bg-slate-850/60 transition">
-              <td class="px-5 py-3 text-slate-400">${{u.id.substring(0, 10)}}...</td>
-              <td class="px-5 py-3 text-white font-medium">${{u.customer_id}}</td>
-              <td class="px-5 py-3 text-slate-400">${{u.subscription_id.substring(0, 12)}}...</td>
-              <td class="px-5 py-3 font-bold text-cyan-400">+${{u.units}} API units</td>
-              <td class="px-5 py-3 text-right text-slate-500">${{u.recorded_at.substring(0, 19).replace('T', ' ')}}</td>
+              <td class="px-5 py-3 text-slate-400 font-mono whitespace-nowrap">
+                <span class="cursor-pointer hover:underline text-cyan-400" onclick="copyToClipboard('${{u.id}}')" title="Скопировать ID">${{u.id.substring(0, 10)}}...</span>
+              </td>
+              <td class="px-5 py-3 text-white font-medium whitespace-nowrap">${{u.customer_id}}</td>
+              <td class="px-5 py-3 text-slate-400 font-mono whitespace-nowrap hidden lg:table-cell">${{u.subscription_id.substring(0, 12)}}...</td>
+              <td class="px-5 py-3 font-bold text-cyan-400 font-mono whitespace-nowrap">+${{u.units}} API units</td>
+              <td class="px-5 py-3 text-right text-slate-500 font-mono whitespace-nowrap hidden sm:table-cell">${{u.recorded_at.substring(0, 19).replace('T', ' ')}}</td>
             </tr>
           `).join('');
         }}
@@ -1589,7 +1690,17 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     }}
 
     // --- ACTIONS & API CALLS ---
+    function copyToClipboard(text) {{
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(text);
+      }}
+      showToast(`Скопировано в буфер: ${{text}}`);
+    }}
+
     async function tripCircuitBreaker() {{
+      if (!confirm('Внимание! Вы эмулируете аварийный сбой банка (504 Timeout). Предохранитель Circuit Breaker разомкнется в OPEN, все последующие списания перейдут в очередь Smart Dunning. Продолжить?')) {{
+        return;
+      }}
       const res = await fetch('/api/v1/system/circuit-breaker/trip', {{ method: 'POST' }});
       if (res.ok) {{
         showToast('Circuit Breaker переведен в OPEN (Банк эмулирует 504 Timeout)!', true);
@@ -1806,6 +1917,13 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 
     // Bootstrapping
     window.addEventListener('DOMContentLoaded', () => {{
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('split') === '1') {{
+        state.splitView = true;
+      }}
+      if (params.get('secondary')) {{
+        state.secondaryTab = params.get('secondary');
+      }}
       renderTabs();
       renderWorkspace();
       refreshData();
