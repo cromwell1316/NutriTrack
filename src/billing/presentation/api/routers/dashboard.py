@@ -80,127 +80,57 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-  <!-- ================= LEFT SIDEBAR (SLATE & EMERALD) ================= -->
-  <aside class="w-64 border-r border-slate-800/80 bg-slate-925 flex flex-col justify-between hidden lg:flex shrink-0 z-30">
-    <div>
-      <!-- Brand & Platform Header -->
-      <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-emerald-500/20">
-            <i data-lucide="shield-check" class="w-5 h-5 text-slate-950"></i>
-          </div>
-          <div>
-            <span class="text-xs font-bold tracking-tight text-white block">Subscription Engine</span>
-            <span class="text-[10px] text-emerald-400 font-mono tracking-wider uppercase block">FinTech • Hexagonal</span>
-          </div>
-        </div>
-      </div>
+  <!-- ================= LEFT MINIMAL RAIL (SLATE & EMERALD) ================= -->
+  <aside class="w-16 border-r border-slate-800/80 bg-slate-925 flex flex-col justify-between hidden lg:flex shrink-0 z-30 py-3 items-center">
+    <div class="flex flex-col items-center gap-4 w-full">
+      <!-- Brand Icon -->
+      <a href="/dashboard" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-emerald-500/20 hover:scale-105 transition" title="Subscription Engine">
+        <i data-lucide="shield-check" class="w-5 h-5 text-slate-950"></i>
+      </a>
 
-      <!-- Tenant Switcher Dropdown (Tremor style) -->
-      <div class="p-3">
-        <div class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs flex items-center justify-between shadow-sm">
-          <div class="flex items-center gap-2.5">
-            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-            <div>
-              <span class="font-medium text-slate-200 block text-xs">Acme Cloud Platform</span>
-              <span class="text-[10px] text-slate-400 font-mono">tenant-demo</span>
-            </div>
-          </div>
-          <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 uppercase">RUB</span>
-        </div>
-      </div>
+      <!-- Compact Navigation Rail -->
+      <nav class="flex flex-col items-center gap-1.5 w-full px-2">
+        <button onclick="openWindowTab('overview')" id="sidebar-nav-overview" class="w-11 h-11 rounded-xl text-white bg-slate-850 border border-emerald-500/30 flex items-center justify-center transition shadow-sm relative" title="1. Сводный обзор (Overview)">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 text-emerald-400"></i>
+        </button>
+        
+        <button onclick="openWindowTab('subscriptions')" id="sidebar-nav-subscriptions" class="w-11 h-11 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 flex items-center justify-center transition relative" title="2. Договоры подписок">
+          <i data-lucide="credit-card" class="w-5 h-5 text-teal-400"></i>
+          <span id="nav-badge-subs" class="absolute -top-1 -right-1 text-[9px] font-mono font-bold px-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0</span>
+        </button>
 
-      <!-- Navigation Workspaces (Multi-Window Launcher) -->
-      <div class="px-3 pt-2">
-        <p class="px-3 text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-1.5">Рабочие окна</p>
-        <nav class="space-y-1 text-xs font-medium">
-          <button onclick="openWindowTab('overview')" id="sidebar-nav-overview" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-white bg-slate-850 border border-emerald-500/30 transition shadow-sm">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i>
-              <span>1. Сводный обзор (Overview)</span>
-            </div>
-            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">KPI</span>
-          </button>
-          
-          <button onclick="openWindowTab('subscriptions')" id="sidebar-nav-subscriptions" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 transition">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="credit-card" class="w-4 h-4 text-teal-400"></i>
-              <span>2. Договоры подписок</span>
-            </div>
-            <span id="nav-badge-subs" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">0</span>
-          </button>
+        <button onclick="openWindowTab('invoices')" id="sidebar-nav-invoices" class="w-11 h-11 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 flex items-center justify-center transition relative" title="3. Счета и проводки">
+          <i data-lucide="receipt" class="w-5 h-5 text-amber-400"></i>
+          <span id="nav-badge-invs" class="absolute -top-1 -right-1 text-[9px] font-mono font-bold px-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0</span>
+        </button>
 
-          <button onclick="openWindowTab('invoices')" id="sidebar-nav-invoices" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 transition">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="receipt" class="w-4 h-4 text-amber-400"></i>
-              <span>3. Счета и проводки</span>
-            </div>
-            <span id="nav-badge-invs" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">0</span>
-          </button>
+        <button onclick="openWindowTab('resilience')" id="sidebar-nav-resilience" class="w-11 h-11 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 flex items-center justify-center transition relative" title="4. Отказоустойчивость & Circuit Breaker">
+          <i data-lucide="activity" class="w-5 h-5 text-rose-400"></i>
+        </button>
 
-          <button onclick="openWindowTab('resilience')" id="sidebar-nav-resilience" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 transition">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="activity" class="w-4 h-4 text-rose-400"></i>
-              <span>4. Отказоустойчивость & CB</span>
-            </div>
-            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-rose-950/80 text-rose-400 border border-rose-800/80">SLA</span>
-          </button>
+        <button onclick="openWindowTab('usage')" id="sidebar-nav-usage" class="w-11 h-11 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 flex items-center justify-center transition relative" title="5. Учет квот и потребления API">
+          <i data-lucide="gauge" class="w-5 h-5 text-cyan-400"></i>
+        </button>
 
-          <button onclick="openWindowTab('usage')" id="sidebar-nav-usage" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 transition">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="gauge" class="w-4 h-4 text-cyan-400"></i>
-              <span>5. Учет квот и потребления</span>
-            </div>
-            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cyan-950/80 text-cyan-400 border border-cyan-800/80">API</span>
-          </button>
+        <button onclick="openWindowTab('outbox')" id="sidebar-nav-outbox" class="w-11 h-11 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 flex items-center justify-center transition relative" title="6. Transactional Outbox">
+          <i data-lucide="send" class="w-5 h-5 text-emerald-400"></i>
+        </button>
 
-          <button onclick="openWindowTab('outbox')" id="sidebar-nav-outbox" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 transition">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
-              <span>6. Transactional Outbox</span>
-            </div>
-            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800/80">RPO=0</span>
-          </button>
-
-          <button onclick="openWindowTab('plans')" id="sidebar-nav-plans" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 transition">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="layers" class="w-4 h-4 text-purple-400"></i>
-              <span>7. Конструктор тарифов</span>
-            </div>
-            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">Tiers</span>
-          </button>
-        </nav>
-      </div>
+        <button onclick="openWindowTab('plans')" id="sidebar-nav-plans" class="w-11 h-11 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-900 flex items-center justify-center transition relative" title="7. Конструктор тарифов">
+          <i data-lucide="layers" class="w-5 h-5 text-purple-400"></i>
+        </button>
+      </nav>
     </div>
 
-    <!-- Bottom System SLA Status Card -->
-    <div class="p-3 border-t border-slate-800/80 bg-slate-950/70 space-y-2.5">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-[11px] space-y-1.5 shadow-sm">
-        <div class="flex items-center justify-between text-slate-400">
-          <span>Среда биллинга:</span>
-          <span class="font-mono text-emerald-400 font-semibold flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live Core
-          </span>
-        </div>
-        <div class="flex items-center justify-between text-slate-400">
-          <span>RPO гарантия:</span>
-          <span class="font-mono text-slate-200">0 (Zero Data Loss)</span>
-        </div>
-        <div class="flex items-center justify-between text-slate-400">
-          <span>Идемпотентность:</span>
-          <span class="font-mono text-emerald-400 font-semibold">Strict Key (AES)</span>
-        </div>
-      </div>
-      
-      <div class="flex gap-2">
-        <button onclick="openCommandPalette()" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-medium text-slate-300 transition border border-slate-800">
-          <i data-lucide="command" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>Команды (Ctrl+K)</span>
-        </button>
-        <a href="/docs" target="_blank" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 transition" title="Swagger OpenAPI">
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
-      </div>
+    <!-- Bottom Actions -->
+    <div class="flex flex-col items-center gap-2 w-full px-2">
+      <button onclick="openCommandPalette()" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 flex items-center justify-center transition" title="Команды (Ctrl+K)">
+        <i data-lucide="command" class="w-4 h-4 text-emerald-400"></i>
+      </button>
+      <a href="/docs" target="_blank" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 flex items-center justify-center transition" title="Swagger API">
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+      </a>
+      <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse mt-1" title="Live Core: RPO=0"></div>
     </div>
   </aside>
 
