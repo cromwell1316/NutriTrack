@@ -265,54 +265,54 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-overview" class="flex flex-col gap-8">
 
       <!-- KPI Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 kpi-grid">
         
         <!-- Revenue Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Выручка</span>
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-              <i data-lucide="wallet" class="w-5 h-5"></i>
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Выручка</span>
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
             </div>
           </div>
-          <p class="text-3xl font-extrabold text-white mono-num" id="kpi-revenue">0.00 ₽</p>
-          <p class="text-xs text-slate-500 pt-1">Подтверждено банком</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="kpi-revenue">0.00 ₽</p>
+          <p class="text-[11px] text-slate-500">Подтверждено банком</p>
         </div>
 
         <!-- Subscriptions Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Договоры</span>
-            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
-              <i data-lucide="users" class="w-5 h-5"></i>
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Договоры</span>
+            <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-4 h-4"></i>
             </div>
           </div>
-          <p class="text-3xl font-extrabold text-white mono-num" id="kpi-subscriptions">0</p>
-          <p class="text-xs text-slate-500 pt-1">Действующие подписки</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="kpi-subscriptions">0</p>
+          <p class="text-[11px] text-slate-500">Действующие подписки</p>
         </div>
 
         <!-- Invoices Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Счета</span>
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
-              <i data-lucide="receipt" class="w-5 h-5"></i>
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Счета</span>
+            <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
             </div>
           </div>
-          <p class="text-3xl font-extrabold text-white mono-num" id="kpi-invoices">0</p>
-          <p class="text-xs text-slate-500 pt-1">Выставлено за период</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="kpi-invoices">0</p>
+          <p class="text-[11px] text-slate-500">Выставлено за период</p>
         </div>
 
         <!-- Resilience Status Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Доступность</span>
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
-              <i data-lucide="activity" class="w-5 h-5"></i>
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Доступность</span>
+            <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+              <i data-lucide="activity" class="w-4 h-4"></i>
             </div>
           </div>
-          <p class="text-3xl font-extrabold text-white mono-num">99.98%</p>
-          <p class="text-xs text-slate-500 pt-1">Шлюз активен (RPO=0)</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap">99.98%</p>
+          <p class="text-[11px] text-slate-500">Шлюз активен (RPO=0)</p>
         </div>
       </div>
 
@@ -568,30 +568,30 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-resilience" class="flex flex-col gap-6">
       
       <!-- Cockpit Overview Banner -->
-      <div class="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800/80">Fault Tolerance Cockpit</span>
-              <span class="text-xs text-slate-400">• Паттерн Circuit Breaker</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-white">Лаборатория отказоустойчивости платежного шлюза</h3>
-            <p class="text-xs text-slate-400 max-w-xl">
-              Защищает ядро биллинга от каскадных сбоев при падении банка (504 Gateway Timeout). При достижении 3 сбоев шлюз размыкается в <span class="font-mono text-rose-400 font-semibold">OPEN</span>, исключая подвисания пула соединений.
-            </p>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="text-base font-bold text-white">Отказоустойчивость платежного шлюза</h3>
+            <p class="text-xs text-slate-400">Circuit Breaker & Smart Dunning</p>
           </div>
 
-          <div class="flex flex-col items-center justify-center p-4 rounded-xl bg-slate-950 border border-slate-800 min-w-[200px]" id="resilience-state-card">
-            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Текущее состояние</span>
-            <span id="resilience-state-text" class="text-2xl font-black font-mono text-emerald-400 mt-1">CLOSED</span>
-            <span id="resilience-failure-count" class="text-[11px] font-mono text-slate-400 mt-1">0 / 3 сбоев</span>
+          <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-950 border border-slate-800 shrink-0" id="resilience-state-card">
+            <div>
+              <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block">Состояние:</span>
+              <span id="resilience-state-text" class="text-base font-black font-mono text-emerald-400">CLOSED</span>
+            </div>
+            <span class="w-px h-6 bg-slate-800"></span>
+            <div>
+              <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block">Сбои:</span>
+              <span id="resilience-failure-count" class="text-xs font-mono text-slate-400">0 / 3</span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Dynamic Tremor Alert Callout -->
-      <div id="resilience-callout" class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 text-xs text-emerald-300 flex items-start gap-3">
-        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+      <div id="resilience-callout" class="p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 text-xs text-emerald-300 flex items-start gap-3">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
         <div>
           <span class="font-bold block">Платежный шлюз банка в штатном режиме (CLOSED)</span>
           <span class="text-slate-400 text-[11px]">Транзакции подтверждаются в реальном времени. Сбоев не зафиксировано.</span>
@@ -599,7 +599,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       </div>
 
       <!-- Chaos Engineering Controls Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 chaos-grid">
         
         <!-- Simulate Outage Card -->
         <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
@@ -1171,6 +1171,8 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       if (!state.splitView) {{
         singleContainer.classList.remove('hidden');
         splitContainer.classList.add('hidden');
+        splitLeftSlot.innerHTML = '';
+        splitRightSlot.innerHTML = '';
         if (leftTpl) {{
           primarySlot.className = 'flex flex-col gap-8 w-full';
           primarySlot.innerHTML = leftTpl.innerHTML;
@@ -1178,6 +1180,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       }} else {{
         singleContainer.classList.add('hidden');
         splitContainer.classList.remove('hidden');
+        primarySlot.innerHTML = '';
 
         document.getElementById('split-left-title').innerText = WINDOW_CONFIG[state.activeTab]?.title || state.activeTab;
         document.getElementById('split-secondary-selector').value = state.secondaryTab;
@@ -1190,11 +1193,27 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           splitRightSlot.className = 'flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6';
           splitRightSlot.innerHTML = rightTpl.innerHTML;
         }}
+
+        // Adapt inner grids for half-screen split docks (700px)
+        [splitLeftSlot, splitRightSlot].forEach(slot => {{
+          slot.querySelectorAll('.kpi-grid').forEach(g => {{
+            g.className = 'grid grid-cols-2 gap-3.5 kpi-grid';
+          }});
+          slot.querySelectorAll('.charts-grid').forEach(g => {{
+            g.className = 'grid grid-cols-1 gap-6 charts-grid';
+          }});
+          slot.querySelectorAll('.bottom-grid').forEach(g => {{
+            g.className = 'grid grid-cols-1 gap-6 bottom-grid';
+          }});
+          slot.querySelectorAll('.chaos-grid').forEach(g => {{
+            g.className = 'grid grid-cols-1 gap-4 chaos-grid';
+          }});
+        }});
       }}
 
       lucide.createIcons();
       initTremorTracker();
-      if (state.activeTab === 'overview' || (state.splitView && state.secondaryTab === 'overview')) {{
+      if (state.activeTab === 'overview' || (state.splitView && (state.activeTab === 'overview' || state.secondaryTab === 'overview'))) {{
         initCharts();
       }}
       repopulateDataDOM();
@@ -1202,28 +1221,30 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
 
     // --- TREMOR TRACKER INITIALIZATION (40 BLOCKS) ---
     function initTremorTracker() {{
-      const bar = document.getElementById('tremor-tracker-bar');
-      if (!bar) return;
-      bar.innerHTML = '';
+      const bars = document.querySelectorAll('#tremor-tracker-bar');
+      if (!bars || bars.length === 0) return;
 
       const isBreakerOpen = state.data.stats?.circuit_breaker?.state === 'OPEN';
 
-      for (let i = 0; i < 40; i++) {{
-        const block = document.createElement('div');
-        block.className = 'flex-1 h-7 rounded-sm tracker-block cursor-pointer min-w-0';
+      bars.forEach(bar => {{
+        bar.innerHTML = '';
+        for (let i = 0; i < 40; i++) {{
+          const block = document.createElement('div');
+          block.className = 'flex-1 h-7 rounded-sm tracker-block cursor-pointer min-w-0';
 
-        if (isBreakerOpen && i >= 35) {{
-          block.classList.add('bg-rose-500');
-          block.title = `Блок #${{i+1}}: 504 Gateway Timeout (Circuit Breaker OPEN)`;
-        }} else if (i === 18 || i === 29) {{
-          block.classList.add('bg-amber-400');
-          block.title = `Блок #${{i+1}}: Smart Dunning Retry (Задержка 120мс)`;
-        }} else {{
-          block.classList.add('bg-emerald-500');
-          block.title = `Блок #${{i+1}}: 200 OK (Задержка ${{Math.floor(25 + Math.random() * 20)}}мс)`;
+          if (isBreakerOpen && i >= 35) {{
+            block.classList.add('bg-rose-500');
+            block.title = `Блок #${{i+1}}: 504 Gateway Timeout (Circuit Breaker OPEN)`;
+          }} else if (i === 18 || i === 29) {{
+            block.classList.add('bg-amber-400');
+            block.title = `Блок #${{i+1}}: Smart Dunning Retry (Задержка 120мс)`;
+          }} else {{
+            block.classList.add('bg-emerald-500');
+            block.title = `Блок #${{i+1}}: 200 OK (Задержка ${{Math.floor(25 + Math.random() * 20)}}мс)`;
+          }}
+          bar.appendChild(block);
         }}
-        bar.appendChild(block);
-      }}
+      }});
     }}
 
     // --- CHARTS INITIALIZATION (FINTECH STYLE) ---
@@ -1375,26 +1396,29 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       if (!stats) return;
 
       // Update KPI Cards
-      const kpiRev = document.getElementById('kpi-revenue');
-      if (kpiRev) kpiRev.innerText = `${{Number(stats.total_revenue).toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ₽`;
-
-      const kpiSubs = document.getElementById('kpi-subscriptions');
-      if (kpiSubs) kpiSubs.innerText = subs.length;
-
-      const kpiInvs = document.getElementById('kpi-invoices');
-      if (kpiInvs) kpiInvs.innerText = invoices.length;
+      document.querySelectorAll('#kpi-revenue').forEach(el => {{
+        el.innerText = `${{Number(stats.total_revenue).toLocaleString('ru-RU', {{ minimumFractionDigits: 2 }})}} ₽`;
+      }});
+      document.querySelectorAll('#kpi-subscriptions').forEach(el => {{
+        el.innerText = subs.length;
+      }});
+      document.querySelectorAll('#kpi-invoices').forEach(el => {{
+        el.innerText = invoices.length;
+      }});
 
       // Update Donut numbers
-      const dActive = document.getElementById('donut-active-cnt');
-      if (dActive) dActive.innerText = subs.filter(s => s.status === 'ACTIVE').length;
-      const dPastDue = document.getElementById('donut-pastdue-cnt');
-      if (dPastDue) dPastDue.innerText = subs.filter(s => s.status === 'PAST_DUE').length;
-      const dCancel = document.getElementById('donut-canceled-cnt');
-      if (dCancel) dCancel.innerText = subs.filter(s => s.status === 'CANCELED').length;
+      document.querySelectorAll('#donut-active-cnt').forEach(el => {{
+        el.innerText = subs.filter(s => s.status === 'ACTIVE').length;
+      }});
+      document.querySelectorAll('#donut-pastdue-cnt').forEach(el => {{
+        el.innerText = subs.filter(s => s.status === 'PAST_DUE').length;
+      }});
+      document.querySelectorAll('#donut-canceled-cnt').forEach(el => {{
+        el.innerText = subs.filter(s => s.status === 'CANCELED').length;
+      }});
 
       // Tremor BarList: Top Clients
-      const barlist = document.getElementById('tremor-barlist-container');
-      if (barlist) {{
+      document.querySelectorAll('#tremor-barlist-container').forEach(barlist => {{
         barlist.innerHTML = subs.map(s => `
           <div class="space-y-1">
             <div class="flex items-center justify-between text-xs">
@@ -1406,7 +1430,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             </div>
           </div>
         `).join('') || '<p class="text-xs text-slate-500">Нет данных о клиентах</p>';
-      }}
+      }});
 
       // Repopulate Subscriptions Table
       const subsBody = document.getElementById('subs-table-body');
@@ -1557,34 +1581,15 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       }}
 
       // Repopulate Resilience State Card in Window 4
-      const resCard = document.getElementById('resilience-state-card');
-      const resText = document.getElementById('resilience-state-text');
-      const resFail = document.getElementById('resilience-failure-count');
-      const resCallout = document.getElementById('resilience-callout');
-
-      if (resCard && resText && stats.circuit_breaker) {{
+      if (stats.circuit_breaker) {{
         const cb = stats.circuit_breaker;
-        resText.innerText = cb.state;
-        resFail.innerText = `${{cb.failure_count}} / ${{cb.threshold}} сбоев`;
-
-        if (cb.state === 'OPEN') {{
-          resText.className = 'text-2xl font-black font-mono text-rose-400';
-          resCard.className = 'flex flex-col items-center justify-center p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 min-w-[200px] glow-rose';
-          if (resCallout) {{
-            resCallout.className = 'p-4 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-3';
-            resCallout.innerHTML = `
-              <i data-lucide="alert-octagon" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
-              <div>
-                <span class="font-bold block">Предохранитель РАЗОМКНУТ (OPEN)!</span>
-                <span class="text-slate-300 text-[11px]">Платежный шлюз банка в даунтайме. Запросы блокируются на входе для предотвращения зависания сервиса. Запущен таймер восстановления.</span>
-              </div>
-            `;
-            lucide.createIcons();
-          }}
-        }} else {{
-          resText.className = 'text-2xl font-black font-mono text-emerald-400';
-          resCard.className = 'flex flex-col items-center justify-center p-4 rounded-xl bg-slate-950 border border-slate-800 min-w-[200px]';
-        }}
+        document.querySelectorAll('#resilience-state-text').forEach(el => {{
+          el.innerText = cb.state;
+          el.className = cb.state === 'OPEN' ? 'text-base font-black font-mono text-rose-400' : 'text-base font-black font-mono text-emerald-400';
+        }});
+        document.querySelectorAll('#resilience-failure-count').forEach(el => {{
+          el.innerText = `${{cb.failure_count}} / ${{cb.threshold}}`;
+        }});
       }}
 
       // Repopulate Proration modal select
