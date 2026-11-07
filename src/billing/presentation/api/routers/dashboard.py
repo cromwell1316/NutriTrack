@@ -121,17 +121,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         </button>
       </nav>
     </div>
-
-    <!-- Bottom Actions -->
-    <div class="flex flex-col items-center gap-2 w-full px-2">
-      <button onclick="openCommandPalette()" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 flex items-center justify-center transition" title="Команды (Ctrl+K)">
-        <i data-lucide="command" class="w-4 h-4 text-emerald-400"></i>
-      </button>
-      <a href="/docs" target="_blank" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 flex items-center justify-center transition" title="Swagger API">
-        <i data-lucide="external-link" class="w-4 h-4"></i>
-      </a>
-      <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse mt-1" title="Live Core: RPO=0"></div>
-    </div>
   </aside>
 
   <!-- ================= MASTER WORKSPACE ================= -->
@@ -213,7 +202,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= DYNAMIC MULTI-WINDOW WORKSPACE ================= -->
-    <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 bg-slate-950">
+    <main id="workspace-main" class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 bg-slate-950">
       
       <!-- SINGLE VIEW CONTAINER -->
       <div id="single-window-viewport" class="max-w-7xl mx-auto w-full">
@@ -221,23 +210,23 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         <div id="primary-window-slot" class="flex flex-col gap-8 w-full"></div>
       </div>
 
-      <!-- DUAL SPLIT-VIEW CONTAINER (SIDE-BY-SIDE 50/50) -->
-      <div id="split-window-viewport" class="hidden grid grid-cols-1 xl:grid-cols-2 gap-6 w-full">
+      <!-- DUAL SPLIT-VIEW CONTAINER (SIDE-BY-SIDE 50/50 WITH INDEPENDENT DOCK SCROLLING) -->
+      <div id="split-window-viewport" class="hidden grid grid-cols-1 xl:grid-cols-2 gap-6 w-full h-[calc(100vh-8.5rem)]">
         <!-- Left Pane (Primary Window) -->
-        <div class="bg-slate-925 border border-slate-800/90 rounded-2xl p-5 shadow-xl flex flex-col min-h-[700px]">
-          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800/80">
+        <div class="bg-slate-925 border border-slate-800/90 rounded-2xl p-5 shadow-xl flex flex-col h-full min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800/80 shrink-0">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <h3 id="split-left-title" class="text-xs font-bold uppercase tracking-wider text-slate-200 font-mono">Окно 1 (Primary)</h3>
             </div>
             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Left Dock</span>
           </div>
-          <div id="split-left-slot" class="flex-1 overflow-y-auto custom-scrollbar"></div>
+          <div id="split-left-slot" class="flex-1 overflow-y-auto custom-scrollbar pr-1 min-h-0 flex flex-col gap-6"></div>
         </div>
 
         <!-- Right Pane (Secondary Window with selector) -->
-        <div class="bg-slate-925 border border-slate-800/90 rounded-2xl p-5 shadow-xl flex flex-col min-h-[700px]">
-          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800/80">
+        <div class="bg-slate-925 border border-slate-800/90 rounded-2xl p-5 shadow-xl flex flex-col h-full min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800/80 shrink-0">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200 font-mono">Окно 2 (Secondary):</h3>
@@ -251,7 +240,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <option value="overview">Сводный обзор</option>
             </select>
           </div>
-          <div id="split-right-slot" class="flex-1 overflow-y-auto custom-scrollbar"></div>
+          <div id="split-right-slot" class="flex-1 overflow-y-auto custom-scrollbar pr-1 min-h-0 flex flex-col gap-6"></div>
         </div>
       </div>
 
@@ -268,7 +257,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 kpi-grid">
         
         <!-- Revenue Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Выручка</span>
             <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
@@ -276,11 +265,10 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             </div>
           </div>
           <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="kpi-revenue">0.00 ₽</p>
-          <p class="text-[11px] text-slate-500">Подтверждено банком</p>
         </div>
 
         <!-- Subscriptions Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Договоры</span>
             <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0">
@@ -288,11 +276,10 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             </div>
           </div>
           <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="kpi-subscriptions">0</p>
-          <p class="text-[11px] text-slate-500">Действующие подписки</p>
         </div>
 
         <!-- Invoices Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Счета</span>
             <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
@@ -300,11 +287,10 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             </div>
           </div>
           <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="kpi-invoices">0</p>
-          <p class="text-[11px] text-slate-500">Выставлено за период</p>
         </div>
 
         <!-- Resilience Status Card -->
-        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-2">
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm hover:border-slate-700 transition space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Доступность</span>
             <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
@@ -312,7 +298,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             </div>
           </div>
           <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap">99.98%</p>
-          <p class="text-[11px] text-slate-500">Шлюз активен (RPO=0)</p>
         </div>
       </div>
 
@@ -324,7 +309,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               Доступность платежного шлюза
             </h4>
-            <p class="text-xs text-slate-400 mt-1">Ответы банка и задержки за последние 40 минут</p>
           </div>
           <div class="flex items-center gap-4 text-xs text-slate-400 font-mono">
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-emerald-500"></span> 200 OK</span>
@@ -346,14 +330,13 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       </div>
 
       <!-- Main Visual Analytics: Revenue Growth & Portfolio Doughnut -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 charts-grid">
         
         <!-- Left: Line Area Chart for Revenue Trend -->
         <div class="lg:col-span-2 bg-slate-900 border border-slate-800/90 p-7 rounded-2xl shadow-sm space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-base font-bold text-white">Динамика подтвержденной выручки</h3>
-              <p class="text-xs text-slate-400 mt-1">Списания за последние 6 расчетных периодов</p>
+              <h3 class="text-base font-bold text-white">Динамика выручки</h3>
             </div>
           </div>
           <div class="h-72 relative pt-2">
@@ -366,7 +349,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-base font-bold text-white">Портфель подписок</h3>
-              <p class="text-xs text-slate-400 mt-1">Распределение по статусам</p>
             </div>
           </div>
           <div class="h-56 relative flex items-center justify-center">
@@ -390,7 +372,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       </div>
 
       <!-- Tremor BarList: Top Clients & Quick Engineering Actions Bar -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 bottom-grid">
         
         <!-- Tremor BarList: Ranking by Value -->
         <div class="bg-slate-900 border border-slate-800/90 p-7 rounded-2xl shadow-sm space-y-5">
@@ -421,40 +403,28 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
                 <i data-lucide="user-plus" class="w-5 h-5"></i>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-white">Новая подписка</p>
-                <p class="text-[11px] text-slate-400">Оформить договор</p>
-              </div>
+              <p class="text-xs font-semibold text-white">Новая подписка</p>
             </button>
 
             <button onclick="openModal('modal-proration')" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
               <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
                 <i data-lucide="repeat" class="w-5 h-5"></i>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-white">Смена тарифа</p>
-                <p class="text-[11px] text-slate-400">Прорация дней</p>
-              </div>
+              <p class="text-xs font-semibold text-white">Смена тарифа</p>
             </button>
 
             <button onclick="quickRecordUsage()" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
               <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
                 <i data-lucide="zap" class="w-5 h-5"></i>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-white">+150 вызовов API</p>
-                <p class="text-[11px] text-slate-400">Фиксация расхода</p>
-              </div>
+              <p class="text-xs font-semibold text-white">+150 вызовов API</p>
             </button>
 
             <button onclick="triggerBillingCycle()" class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-800 transition text-left group">
               <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center group-hover:scale-105 transition shrink-0">
                 <i data-lucide="play" class="w-5 h-5"></i>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-white">Биллинг-цикл</p>
-                <p class="text-[11px] text-slate-400">Продление договоров</p>
-              </div>
+              <p class="text-xs font-semibold text-white">Биллинг-цикл</p>
             </button>
           </div>
         </div>
@@ -468,7 +438,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white">Реестр подписок</h3>
-          <p class="text-xs text-slate-400">Действующие договоры и тарифные планы</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="openModal('modal-subscribe')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-600/20 transition">
@@ -509,7 +478,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white">Счета и проводки</h3>
-          <p class="text-xs text-slate-400">Журнал начислений и выставленных счетов</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="triggerBillingCycle()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-800 text-xs font-medium transition">
@@ -556,10 +524,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <span class="font-bold text-amber-400 text-sm" id="ledger-total-pending">0.00 ₽</span>
             </div>
           </div>
-          <div class="flex items-center gap-2 text-slate-400 text-[11px] font-sans">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-            <span>Бухгалтерский баланс сверен • Защита от дублей активна</span>
-          </div>
         </div>
       </div>
     </div>
@@ -570,9 +534,8 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <!-- Cockpit Overview Banner -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
+          <div>
             <h3 class="text-base font-bold text-white">Отказоустойчивость платежного шлюза</h3>
-            <p class="text-xs text-slate-400">Circuit Breaker & Smart Dunning</p>
           </div>
 
           <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-950 border border-slate-800 shrink-0" id="resilience-state-card">
@@ -648,9 +611,9 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
             <i data-lucide="git-commit" class="w-4 h-4 text-amber-400"></i>
-            Интерактивный конвейер повторных попыток (Smart Dunning Pipeline)
+            Конвейер повторных попыток (Smart Dunning)
           </h4>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">4 этапа защиты</span>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">4 этапа</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 relative text-xs">
           <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1 relative shadow-sm">
@@ -659,7 +622,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             </div>
             <p class="font-bold text-white">Основное списание</p>
-            <p class="text-[10px] text-slate-400">Штатный расчетный цикл в режиме 200 OK</p>
+            <p class="text-[10px] text-slate-400">Штатный расчетный цикл</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1 relative shadow-sm">
             <div class="flex items-center justify-between">
@@ -667,7 +630,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             </div>
             <p class="font-bold text-white">1-й откат (Backoff)</p>
-            <p class="text-[10px] text-slate-400">Повтор при кратковременном сбое шлюза</p>
+            <p class="text-[10px] text-slate-400">Повтор при сбое шлюза</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1 relative shadow-sm">
             <div class="flex items-center justify-between">
@@ -675,7 +638,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             </div>
             <p class="font-bold text-white">2-й повторный запрос</p>
-            <p class="text-[10px] text-slate-400">Резервная попытка списания средств</p>
+            <p class="text-[10px] text-slate-400">Резервное списание</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-950 border border-rose-500/30 space-y-1 relative shadow-sm">
             <div class="flex items-center justify-between">
@@ -683,7 +646,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
               <span class="w-2 h-2 rounded-full bg-rose-400"></span>
             </div>
             <p class="font-bold text-white">Статус PAST_DUE</p>
-            <p class="text-[10px] text-slate-400">Заморозка сервиса до погашения долга</p>
+            <p class="text-[10px] text-slate-400">Заморозка до оплаты</p>
           </div>
         </div>
       </div>
@@ -694,8 +657,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-usage" class="flex flex-col gap-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 class="text-base font-bold text-white">Учет потребления и квот API (Metering & Quotas)</h3>
-          <p class="text-xs text-slate-400">Контроль лимитов тарифов, расчет перерасхода (Usage-based billing)</p>
+          <h3 class="text-base font-bold text-white">Учет потребления и квот API</h3>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="quickRecordUsage()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-600/20 transition">
@@ -713,8 +675,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <!-- Usage Records Stream Table -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Журнал фиксации потребления API</h4>
-          <span class="text-[10px] font-mono text-slate-400">Потоковый учет</span>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Журнал потребления API</h4>
         </div>
         <div class="overflow-x-auto p-3">
           <table class="w-full text-left text-xs text-slate-300 border-separate border-spacing-y-2">
@@ -740,7 +701,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white">Transactional Outbox</h3>
-          <p class="text-xs text-slate-400">Гарантия целостности данных: события сохраняются в единой транзакции</p>
         </div>
       </div>
 
@@ -768,8 +728,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <div id="template-plans" class="flex flex-col gap-6">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold text-white">Каталог тарифных планов (Pricing Tier Matrix)</h3>
-          <p class="text-xs text-slate-400">Параметры квот, триал-периодов и стоимости единицы перерасхода</p>
+          <h3 class="text-base font-bold text-white">Каталог тарифных планов</h3>
         </div>
       </div>
 
