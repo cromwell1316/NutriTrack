@@ -675,9 +675,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
           </table>
         </div>
       </div>
-
-    </div>
-
     </div>
 
     <!-- ================= 5. USAGE & QUOTAS WINDOW ================= -->
