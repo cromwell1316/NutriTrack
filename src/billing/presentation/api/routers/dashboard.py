@@ -552,15 +552,6 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         </div>
       </div>
 
-      <!-- Dynamic Tremor Alert Callout -->
-      <div id="resilience-callout" class="p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 text-xs text-emerald-300 flex items-start gap-3">
-        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-        <div>
-          <span class="font-bold block">Платежный шлюз банка в штатном режиме (CLOSED)</span>
-          <span class="text-slate-400 text-[11px]">Транзакции подтверждаются в реальном времени. Сбоев не зафиксировано.</span>
-        </div>
-      </div>
-
       <!-- Chaos Engineering Controls Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 chaos-grid">
         
@@ -570,17 +561,14 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             <div class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center">
               <i data-lucide="zap-off" class="w-5 h-5"></i>
             </div>
-            <div>
-              <h4 class="text-sm font-bold text-white">Инъекция сбоя банка (504 Timeout)</h4>
-              <p class="text-xs text-slate-400">Эмулирует внезапное падение процессинга</p>
-            </div>
+            <h4 class="text-sm font-bold text-white">Инъекция сбоя банка (504 Timeout)</h4>
           </div>
           <p class="text-xs text-slate-400">
-            Переводит эмулятор шлюза в режим сбоев и принудительно переводит Circuit Breaker в режим <span class="font-mono text-rose-400">OPEN</span>. Все новые попытки списаний будут сразу уходить в Smart Dunning.
+            Переводит шлюз в режим сбоев, размыкая предохранитель в <span class="font-mono text-rose-400">OPEN</span>. Все списания направляются в Smart Dunning.
           </p>
           <button onclick="tripCircuitBreaker()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2">
             <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-            <span>Имитировать сбой банка (Trip to OPEN)</span>
+            <span>Имитировать сбой банка (OPEN)</span>
           </button>
         </div>
 
@@ -590,17 +578,14 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
             <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
-            <div>
-              <h4 class="text-sm font-bold text-white">Восстановление шлюза (Reset)</h4>
-              <p class="text-xs text-slate-400">Нормализация сетевого канала банка</p>
-            </div>
+            <h4 class="text-sm font-bold text-white">Восстановление шлюза (Reset)</h4>
           </div>
           <p class="text-xs text-slate-400">
-            Сбрасывает счетчик сбоев в 0, переводит предохранитель в <span class="font-mono text-emerald-400">CLOSED</span> и возобновляет успешную обработку платежей в штатном режиме.
+            Сбрасывает счетчик сбоев в 0, возвращает предохранитель в <span class="font-mono text-emerald-400">CLOSED</span> и возобновляет обработку платежей.
           </p>
           <button onclick="resetCircuitBreaker()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition flex items-center justify-center gap-2">
             <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-400"></i>
-            <span>Сбросить предохранитель (Reset to CLOSED)</span>
+            <span>Сбросить предохранитель (CLOSED)</span>
           </button>
         </div>
 
