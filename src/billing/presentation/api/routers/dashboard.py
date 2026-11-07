@@ -216,9 +216,9 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 bg-slate-950">
       
       <!-- SINGLE VIEW CONTAINER -->
-      <div id="single-window-viewport" class="max-w-7xl mx-auto space-y-8">
+      <div id="single-window-viewport" class="max-w-7xl mx-auto w-full">
         <!-- The active window template will be cloned/rendered here -->
-        <div id="primary-window-slot"></div>
+        <div id="primary-window-slot" class="flex flex-col gap-8 w-full"></div>
       </div>
 
       <!-- DUAL SPLIT-VIEW CONTAINER (SIDE-BY-SIDE 50/50) -->
@@ -262,7 +262,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
   <div id="window-templates" class="hidden">
 
     <!-- ================= 1. OVERVIEW WINDOW ================= -->
-    <div id="template-overview" class="space-y-8">
+    <div id="template-overview" class="flex flex-col gap-8">
 
       <!-- KPI Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -320,7 +320,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
       <div class="bg-slate-900 border border-slate-800/90 rounded-2xl p-7 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2 font-mono">
+            <h4 class="text-sm font-semibold text-white flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               Доступность платежного шлюза
             </h4>
@@ -464,7 +464,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= 2. SUBSCRIPTIONS WINDOW ================= -->
-    <div id="template-subscriptions" class="space-y-5">
+    <div id="template-subscriptions" class="flex flex-col gap-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white">Реестр подписок</h3>
@@ -505,7 +505,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= 3. INVOICES WINDOW ================= -->
-    <div id="template-invoices" class="space-y-5">
+    <div id="template-invoices" class="flex flex-col gap-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white">Счета и проводки</h3>
@@ -565,7 +565,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= 4. RESILIENCE & CIRCUIT BREAKER WINDOW ================= -->
-    <div id="template-resilience" class="space-y-6">
+    <div id="template-resilience" class="flex flex-col gap-6">
       
       <!-- Cockpit Overview Banner -->
       <div class="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
@@ -691,7 +691,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= 5. USAGE & QUOTAS WINDOW ================= -->
-    <div id="template-usage" class="space-y-6">
+    <div id="template-usage" class="flex flex-col gap-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white">Учет потребления и квот API (Metering & Quotas)</h3>
@@ -736,7 +736,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= 6. OUTBOX STREAM WINDOW ================= -->
-    <div id="template-outbox" class="space-y-5">
+    <div id="template-outbox" class="flex flex-col gap-6">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white">Transactional Outbox</h3>
@@ -765,7 +765,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     </div>
 
     <!-- ================= 7. PLANS WINDOW ================= -->
-    <div id="template-plans" class="space-y-6">
+    <div id="template-plans" class="flex flex-col gap-6">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white">Каталог тарифных планов (Pricing Tier Matrix)</h3>
@@ -1172,6 +1172,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         singleContainer.classList.remove('hidden');
         splitContainer.classList.add('hidden');
         if (leftTpl) {{
+          primarySlot.className = 'flex flex-col gap-8 w-full';
           primarySlot.innerHTML = leftTpl.innerHTML;
         }}
       }} else {{
@@ -1181,8 +1182,14 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         document.getElementById('split-left-title').innerText = WINDOW_CONFIG[state.activeTab]?.title || state.activeTab;
         document.getElementById('split-secondary-selector').value = state.secondaryTab;
 
-        if (leftTpl) splitLeftSlot.innerHTML = leftTpl.innerHTML;
-        if (rightTpl) splitRightSlot.innerHTML = rightTpl.innerHTML;
+        if (leftTpl) {{
+          splitLeftSlot.className = 'flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6';
+          splitLeftSlot.innerHTML = leftTpl.innerHTML;
+        }}
+        if (rightTpl) {{
+          splitRightSlot.className = 'flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6';
+          splitRightSlot.innerHTML = rightTpl.innerHTML;
+        }}
       }}
 
       lucide.createIcons();
