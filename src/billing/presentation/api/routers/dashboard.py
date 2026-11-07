@@ -531,110 +531,152 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
     <!-- ================= 4. RESILIENCE & CIRCUIT BREAKER WINDOW ================= -->
     <div id="template-resilience" class="flex flex-col gap-6">
       
-      <!-- Cockpit Overview Banner -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-base font-bold text-white">Отказоустойчивость платежного шлюза</h3>
-          </div>
-
-          <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-950 border border-slate-800 shrink-0" id="resilience-state-card">
-            <div>
-              <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block">Состояние:</span>
-              <span id="resilience-state-text" class="text-base font-black font-mono text-emerald-400">CLOSED</span>
-            </div>
-            <span class="w-px h-6 bg-slate-800"></span>
-            <div>
-              <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block">Сбои:</span>
-              <span id="resilience-failure-count" class="text-xs font-mono text-slate-400">0 / 3</span>
+      <!-- Top Telemetry Row: 4 Clean Metrics Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 kpi-grid">
+        
+        <!-- Status -->
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Состояние шлюза</span>
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
             </div>
           </div>
+          <p class="text-xl sm:text-2xl font-black text-emerald-400 font-mono whitespace-nowrap" id="resilience-state-text">CLOSED</p>
         </div>
+
+        <!-- Failure Count -->
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Счетчик сбоев</span>
+            <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap" id="resilience-failure-count">0 / 3</p>
+        </div>
+
+        <!-- Recovery Timeout -->
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Таймаут Half-Open</span>
+            <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0">
+              <i data-lucide="timer" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap">15 с</p>
+        </div>
+
+        <!-- Dunning Steps -->
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl relative overflow-hidden shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">Ретраи Dunning</span>
+            <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+              <i data-lucide="repeat" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p class="text-xl sm:text-2xl font-extrabold text-white mono-num whitespace-nowrap">4 этапа</p>
+        </div>
+
       </div>
 
-      <!-- Chaos Engineering Controls Grid -->
+      <!-- Control Actions Deck: 2 Sleek Interactive Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 chaos-grid">
         
         <!-- Simulate Outage Card -->
-        <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center">
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl flex flex-col justify-between gap-4 shadow-sm hover:border-slate-700 transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
               <i data-lucide="zap-off" class="w-5 h-5"></i>
             </div>
-            <h4 class="text-sm font-bold text-white">Инъекция сбоя банка (504 Timeout)</h4>
+            <div>
+              <h4 class="text-sm font-bold text-white">Инъекция сбоя банка</h4>
+              <p class="text-xs text-slate-400">Эмуляция сетевого тайм-аута (504 Gateway Timeout)</p>
+            </div>
           </div>
-          <p class="text-xs text-slate-400">
-            Переводит шлюз в режим сбоев, размыкая предохранитель в <span class="font-mono text-rose-400">OPEN</span>. Все списания направляются в Smart Dunning.
-          </p>
           <button onclick="tripCircuitBreaker()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2">
             <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-            <span>Имитировать сбой банка (OPEN)</span>
+            <span>Разомкнуть шлюз (OPEN)</span>
           </button>
         </div>
 
         <!-- Restore Gateway Card -->
-        <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+        <div class="bg-slate-900 border border-slate-800/90 p-5 rounded-2xl flex flex-col justify-between gap-4 shadow-sm hover:border-slate-700 transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
               <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
-            <h4 class="text-sm font-bold text-white">Восстановление шлюза (Reset)</h4>
+            <div>
+              <h4 class="text-sm font-bold text-white">Сброс предохранителя</h4>
+              <p class="text-xs text-slate-400">Восстановление штатного канала обработки платежей</p>
+            </div>
           </div>
-          <p class="text-xs text-slate-400">
-            Сбрасывает счетчик сбоев в 0, возвращает предохранитель в <span class="font-mono text-emerald-400">CLOSED</span> и возобновляет обработку платежей.
-          </p>
           <button onclick="resetCircuitBreaker()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition flex items-center justify-center gap-2">
             <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-400"></i>
-            <span>Сбросить предохранитель (CLOSED)</span>
+            <span>Восстановить шлюз (CLOSED)</span>
           </button>
         </div>
 
       </div>
 
-      <!-- Smart Dunning Policy Connected Stepper -->
-      <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
+      <!-- Smart Dunning Policy Table (Structured Enterprise Format) -->
+      <div class="bg-slate-900 border border-slate-800/90 rounded-2xl overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
             <i data-lucide="git-commit" class="w-4 h-4 text-amber-400"></i>
-            Конвейер повторных попыток (Smart Dunning)
-          </h4>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">4 этапа</span>
+            <h4 class="text-sm font-bold text-white font-mono uppercase tracking-wider">Регламент Smart Dunning</h4>
+          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Политика отката</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 relative text-xs">
-          <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1 relative shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] text-emerald-400 font-bold uppercase">Шаг 1 • Мгновенно</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            </div>
-            <p class="font-bold text-white">Основное списание</p>
-            <p class="text-[10px] text-slate-400">Штатный расчетный цикл</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1 relative shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] text-amber-400 font-bold uppercase">Шаг 2 • +4 часа</span>
-              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            </div>
-            <p class="font-bold text-white">1-й откат (Backoff)</p>
-            <p class="text-[10px] text-slate-400">Повтор при сбое шлюза</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1 relative shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] text-amber-400 font-bold uppercase">Шаг 3 • +12 часов</span>
-              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            </div>
-            <p class="font-bold text-white">2-й повторный запрос</p>
-            <p class="text-[10px] text-slate-400">Резервное списание</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-rose-500/30 space-y-1 relative shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] text-rose-400 font-bold uppercase">Финал • Эскалация</span>
-              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
-            </div>
-            <p class="font-bold text-white">Статус PAST_DUE</p>
-            <p class="text-[10px] text-slate-400">Заморозка до оплаты</p>
-          </div>
+        <div class="overflow-x-auto p-3">
+          <table class="w-full text-left text-xs text-slate-300 border-separate border-spacing-y-2">
+            <thead class="text-slate-400 uppercase text-[10px] tracking-wider font-mono">
+              <tr>
+                <th class="px-5 py-3 whitespace-nowrap">Попытка</th>
+                <th class="px-5 py-3 whitespace-nowrap">Интервал</th>
+                <th class="px-5 py-3 whitespace-nowrap">Действие биллинга</th>
+                <th class="px-5 py-3 text-right whitespace-nowrap">Статус договора</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono text-xs">
+              <tr class="hover:bg-slate-850/60 transition">
+                <td class="px-5 py-4 font-bold text-white rounded-l-xl border-y border-l border-slate-800/80 whitespace-nowrap">Шаг 1</td>
+                <td class="px-5 py-4 text-emerald-400 border-y border-slate-800/80 whitespace-nowrap">Немедленно</td>
+                <td class="px-5 py-4 text-slate-300 font-sans border-y border-slate-800/80">Штатный расчетный клиринг</td>
+                <td class="px-5 py-4 text-right rounded-r-xl border-y border-r border-slate-800/80 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px]">ACTIVE</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-850/60 transition">
+                <td class="px-5 py-4 font-bold text-white rounded-l-xl border-y border-l border-slate-800/80 whitespace-nowrap">Шаг 2</td>
+                <td class="px-5 py-4 text-amber-400 border-y border-slate-800/80 whitespace-nowrap">+4 часа</td>
+                <td class="px-5 py-4 text-slate-300 font-sans border-y border-slate-800/80">Повторный запрос при сбое шлюза</td>
+                <td class="px-5 py-4 text-right rounded-r-xl border-y border-r border-slate-800/80 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 text-[10px]">DUNNING</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-850/60 transition">
+                <td class="px-5 py-4 font-bold text-white rounded-l-xl border-y border-l border-slate-800/80 whitespace-nowrap">Шаг 3</td>
+                <td class="px-5 py-4 text-amber-400 border-y border-slate-800/80 whitespace-nowrap">+12 часов</td>
+                <td class="px-5 py-4 text-slate-300 font-sans border-y border-slate-800/80">Резервная попытка списания средств</td>
+                <td class="px-5 py-4 text-right rounded-r-xl border-y border-r border-slate-800/80 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 text-[10px]">DUNNING</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-850/60 transition">
+                <td class="px-5 py-4 font-bold text-white rounded-l-xl border-y border-l border-slate-800/80 whitespace-nowrap">Эскалация</td>
+                <td class="px-5 py-4 text-rose-400 border-y border-slate-800/80 whitespace-nowrap">+24 часа</td>
+                <td class="px-5 py-4 text-slate-300 font-sans border-y border-slate-800/80">Приостановка предоставления услуг</td>
+                <td class="px-5 py-4 text-right rounded-r-xl border-y border-r border-slate-800/80 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 text-[10px]">PAST_DUE</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
+
+    </div>
 
     </div>
 
@@ -1529,7 +1571,7 @@ def build_dashboard_html(initial_window: str = "overview") -> str:
         const cb = stats.circuit_breaker;
         document.querySelectorAll('#resilience-state-text').forEach(el => {{
           el.innerText = cb.state;
-          el.className = cb.state === 'OPEN' ? 'text-base font-black font-mono text-rose-400' : 'text-base font-black font-mono text-emerald-400';
+          el.className = cb.state === 'OPEN' ? 'text-xl sm:text-2xl font-black font-mono text-rose-400 whitespace-nowrap' : 'text-xl sm:text-2xl font-black font-mono text-emerald-400 whitespace-nowrap';
         }});
         document.querySelectorAll('#resilience-failure-count').forEach(el => {{
           el.innerText = `${{cb.failure_count}} / ${{cb.threshold}}`;
